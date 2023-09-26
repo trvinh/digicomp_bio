@@ -2,9 +2,7 @@
 
 Duration: 5 weeks x 3 hours (or 3 days block x 5 hours)
 
-Dokuwiki: https://applbio.biologie.uni-frankfurt.de/teaching/wiki/doku.php?id=digikomp_bio:course_introduction
-
-OLAT: https://olat-ce.server.uni-frankfurt.de/olat/auth/RepositoryEntry/19194478608/CourseNode/93668888136012?2
+Link to [Dokuwiki](https://applbio.biologie.uni-frankfurt.de/teaching/wiki/doku.php?id=digikomp_bio:course_introduction) and [OLAT](https://olat-ce.server.uni-frankfurt.de/olat/auth/RepositoryEntry/19194478608/CourseNode/93668888136012?2)
 
 ## Content
 ### INTRODUCTION AND FAIR DATA
