@@ -1,2 +1,2 @@
 # digicomp_bio
-Resource for the course Digitale Kompetenzen
+Resource for the seminar Digitale Kompetenzen
