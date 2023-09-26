@@ -3,7 +3,7 @@
 Duration: 5 weeks x 3 hours (or 3 days block x 5 hours)
 
 ## Content
-### Basic
+### INTRODUCTION AND FAIR DATA
 1. Course introduction
    1. Why digicomp?
    2. What digicomp?
