@@ -2,8 +2,6 @@
 
 Duration: 5 weeks x 3 hours (or 3 days block x 5 hours)
 
-Link to [Dokuwiki](https://applbio.biologie.uni-frankfurt.de/teaching/wiki/doku.php?id=digikomp_bio:course_introduction) and [OLAT](https://olat-ce.server.uni-frankfurt.de/olat/auth/RepositoryEntry/19194478608/CourseNode/93668888136012?2)
-
 ## Content
 ### INTRODUCTION AND FAIR DATA
 1. Course introduction
@@ -22,8 +20,8 @@ Link to [Dokuwiki](https://applbio.biologie.uni-frankfurt.de/teaching/wiki/doku.
       2. File format (file extension)
       3. Metadata, readme
 5. Documentation
-   1. Docuwiki
-### DADA COLLECTING
+   1. DokuWiki <-
+### DATA COLLECTING
 1. Databases
    1. How to find good resources?
    2. How to search and retrieve data from public databases?
@@ -40,6 +38,7 @@ Link to [Dokuwiki](https://applbio.biologie.uni-frankfurt.de/teaching/wiki/doku.
    3. Working with local data (import/export, data structure, data type)
    4. Summary/Descriptive statistics (sum, min, max, mean, median)
    5. Visualisation (different kinds of plots)
+   6. Install/load R libraries (introduce ggplot, plyr, data.table)
 ### STATISTICAL TESTING
 1. Introduce statistical testing
 2. Reproduce statistical tests from a selected manuscript
