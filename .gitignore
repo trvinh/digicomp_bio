@@ -1,32 +1,11 @@
+exercises/.ipynb_checkpoints/
+exercises/data/.ipynb_checkpoints/
+
+organization/presentations/~$*
 exercises/data/~$*
 
-rsconnect/
-# History files
-.Rhistory
-.Rapp.history
-# Session Data files
-.RData
-# Example code in package build process
-*-Ex.R
-# RStudio files
-*.Rproj
-*.rproj
-*.Rproj.user/
-*.rproj.user
-*.Rproj.user
-*.rprofile
-# produced vignettes
-vignettes/*.html
-vignettes/*.pdf
-vignettes/*.R
-# OAuth2 token, see https://github.com/hadley/httr/releases/tag/v0.3
-.httr-oauth
-# DS_Store
-**/.DS_Store
+.DS_Store
 exercises/.DS_Store
 exercises/data/.DS_Store
 organization/.DS_Store
-slides/.DS_Store
-
-.renviron
-.Rproj.user
+organization/presentations/.DS_Store
