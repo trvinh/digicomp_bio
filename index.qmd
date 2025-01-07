@@ -1,15 +1,11 @@
 ---
-title: "digicomp-r"
+title: "Digitale Kompetenzen Kurs"
 author: "Vinh Tran"
 ---
 
-This is a Quarto website.
+Willkommen in den R-Kurs in Rahmen des Seminars "Digitale Kompetenzen" 
+für Bachelorstudiengang Biowissenschaftler
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+# [Basic R](basic-r.qmd)
 
-```{r}
-1 + 1
-str(1+1)
-```
-
-[Basic R](r-basic.qmd)
+# Datenmanipulation

@@ -3,13 +3,21 @@ project:
   output-dir: docs
 
 website:
-  title: "digicomp-r"
-  navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - about.qmd
-      - r-basic.qmd
+  title: "Digicomp-R"
+  sidebar:
+    style: "docked"
+    search: true
+    contents:
+      - text: "Introduction"
+        href: index.qmd
+      - section: "R"
+        href: r-summary.qmd
+        contents:
+          - text: "Abc"
+            href: basic-r.qmd
+          - advanced-r.qmd
+      - text: "About"
+        href: about.qmd
 
 format:
   html:

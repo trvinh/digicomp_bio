@@ -1,0 +1,3274 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.39">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>solutions – digicomp-r</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e26003cea8cd680ca0c55a263523d882.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-6bd9cfa162949bde0a231f530c97869d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">digicomp-r</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../r-basic.html"> 
+<span class="menu-text">r-basic</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#aufgabe-a4.1" id="toc-aufgabe-a4.1" class="nav-link active" data-scroll-target="#aufgabe-a4.1">AUFGABE A4.1</a></li>
+  <li><a href="#aufgabe-a4.2" id="toc-aufgabe-a4.2" class="nav-link" data-scroll-target="#aufgabe-a4.2">AUFGABE A4.2</a></li>
+  <li><a href="#aufgabe-a4.3" id="toc-aufgabe-a4.3" class="nav-link" data-scroll-target="#aufgabe-a4.3">AUFGABE A4.3</a>
+  <ul class="collapse">
+  <li><a href="#datenvorbereitung" id="toc-datenvorbereitung" class="nav-link" data-scroll-target="#datenvorbereitung">Datenvorbereitung</a></li>
+  <li><a href="#das-25ohd-spiegel-vor-der-infektion-gruppiert-nach-schweregradkategorien" id="toc-das-25ohd-spiegel-vor-der-infektion-gruppiert-nach-schweregradkategorien" class="nav-link" data-scroll-target="#das-25ohd-spiegel-vor-der-infektion-gruppiert-nach-schweregradkategorien">Das 25(OH)D-Spiegel vor der Infektion, gruppiert nach Schweregradkategorien</a></li>
+  <li><a href="#vorhergesagte-jährliche-durchschnitte-des-25ohd-spiegels-gruppiert-nach-schweregradkategorien" id="toc-vorhergesagte-jährliche-durchschnitte-des-25ohd-spiegels-gruppiert-nach-schweregradkategorien" class="nav-link" data-scroll-target="#vorhergesagte-jährliche-durchschnitte-des-25ohd-spiegels-gruppiert-nach-schweregradkategorien">Vorhergesagte jährliche Durchschnitte des 25(OH)D-Spiegels gruppiert nach Schweregradkategorien</a></li>
+  <li><a href="#vorhergesagte-25ohd-spiegel-korrigiert-auf-das-hospitalisierungsdatum-gruppiert-nach-schweregradkategorien" id="toc-vorhergesagte-25ohd-spiegel-korrigiert-auf-das-hospitalisierungsdatum-gruppiert-nach-schweregradkategorien" class="nav-link" data-scroll-target="#vorhergesagte-25ohd-spiegel-korrigiert-auf-das-hospitalisierungsdatum-gruppiert-nach-schweregradkategorien">Vorhergesagte 25(OH)D-Spiegel, korrigiert auf das Hospitalisierungsdatum, gruppiert nach Schweregradkategorien</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<div id="f17fa9d0-93cd-4918-9388-26a8668bf943" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Berechne Mean, Median und Mod für (5,8,6,8,9,10,6,8)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>my_list <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">8</span>,<span class="dv">6</span>,<span class="dv">8</span>,<span class="dv">9</span>,<span class="dv">10</span>,<span class="dv">6</span>,<span class="dv">8</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>my_sorted_list <span class="ot">&lt;-</span> <span class="fu">sort</span>(my_list)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>my_sorted_list</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># mean(my_list)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># median(my_list)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Berechne die Häufigkeit für jede Zahl</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(my_list)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>my_tb <span class="ot">&lt;-</span> <span class="fu">table</span>(my_list)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Konvertiere in Dataframe</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>my_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(my_tb)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Welche Zahl hat die höchste Häufigkeit</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>my_df[<span class="fu">max</span>(my_df<span class="sc">$</span>Freq),]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<style>
+.list-inline {list-style: none; margin:0; padding: 0}
+.list-inline>li {display: inline-block}
+.list-inline>li:not(:last-child)::after {content: "\00b7"; padding: 0 .5ex}
+</style>
+<ol class="list-inline"><li>5</li><li>6</li><li>6</li><li>8</li><li>8</li><li>8</li><li>9</li><li>10</li></ol>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>my_list
+ 5  6  8  9 10 
+ 1  2  3  1  1 </code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A data.frame: 1 × 2</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">my_list</th>
+<th data-quarto-table-cell-role="th" scope="col">Freq</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;fct&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">3</td>
+<td>8</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>(AUFGABE SEMINAR 3)Beispiele mit den kleinen Daten</strong></p>
+<div id="7d792469-7937-4dd4-8ff7-77612c7eb88e" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("readxl")</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read_xlsx</span>(<span class="st">"data/collected_data.xlsx"</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(df)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="do">### Importiere die Excel-Datei: </span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="do">### 1) Gehe zum Menü "File" -&gt; "Import dataset" -&gt; "From Excel..." (klicke auf OK oder Ja, um die erforderlichen Pakete installieren, wenn nötig)</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="do">### 2) Wähle die Excel-Datei aus</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="do">### 3) Ändere den Namen der Variable der Tabelle bei Bedarf (im Fenster "Import Options" unten links), hier z.B. als "df"</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="do">### 4) Klicke auf "Import"</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="do">### BITTE DEN NAMEN DES DATAFRAMES (df) UND DIE NAMEN DER SPALTEN (z.B. `Age group`, `Hospitalization length (days)`,...)</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="do">### nach eurer Tabelle anpassen!!!</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="do">### Um den Namen der Spalte richtig einzugeben, verwende das "$"-Zeichen nach dem Dataframe-Name (z.B. df$) und dann</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="do">### die entsprechende Spalte auswählen!!!</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="do">### Checke den Dataframe</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>df</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(df)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Wenn der Datamframe mehr als 10 Zeilen hat (z.B 12 statt 10 Zeile), die unnötigen Zeilen müssen gelöscht werden</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="co"># entweder mit dem Befehl: df &lt;- df[-c(11,12),]</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="co"># oder: df &lt;- head(df, 10)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>tibble [10 × 8] (S3: tbl_df/tbl/data.frame)
+ $ Patient                                                        : num [1:10] 1 2 3 4 5 6 7 8 9 10
+ $ Age group                                                      : chr [1:10] "&gt;64" "&gt;64" "&gt;64" "&gt;64" ...
+ $ Gender                                                         : chr [1:10] "Female" "Female" "Female" "Male" ...
+ $ Hospitalization length (days)                                  : num [1:10] 7 10 27 11 2 24 6 5 6 11
+ $ Pre-infection 25(OH)D level (ng/mL)                            : num [1:10] 10 7.6 32.4 13.2 38 15 10 40.5 10.2 25.5
+ $ Date of 25(OH)D test                                           : POSIXct[1:10], format: "2020-09-01" "2019-10-01" ...
+ $ Predicted monthly mean of 25(OH)D at the mesurment date (ng/mL): num [1:10] 26.8 24.5 24.5 22.2 29 ...
+ $ Maximal degree of severity during hospitalization              : chr [1:10] "Severe" "Severe" "Severe" "Severe" ...</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A tibble: 10 × 8</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Patient</th>
+<th data-quarto-table-cell-role="th" scope="col">Age group</th>
+<th data-quarto-table-cell-role="th" scope="col">Gender</th>
+<th data-quarto-table-cell-role="th" scope="col">Hospitalization length (days)</th>
+<th data-quarto-table-cell-role="th" scope="col">Pre-infection 25(OH)D level (ng/mL)</th>
+<th data-quarto-table-cell-role="th" scope="col">Date of 25(OH)D test</th>
+<th data-quarto-table-cell-role="th" scope="col">Predicted monthly mean of 25(OH)D at the mesurment date (ng/mL)</th>
+<th data-quarto-table-cell-role="th" scope="col">Maximal degree of severity during hospitalization</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dttm&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><span style="white-space:pre-wrap">&gt;64 </span></td>
+<td>Female</td>
+<td>7</td>
+<td>10.0</td>
+<td>2020-09-01</td>
+<td>26.84</td>
+<td><span style="white-space:pre-wrap">Severe </span></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><span style="white-space:pre-wrap">&gt;64 </span></td>
+<td>Female</td>
+<td>10</td>
+<td>7.6</td>
+<td>2019-10-01</td>
+<td>24.51</td>
+<td><span style="white-space:pre-wrap">Severe </span></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><span style="white-space:pre-wrap">&gt;64 </span></td>
+<td>Female</td>
+<td>27</td>
+<td>32.4</td>
+<td>2019-10-12</td>
+<td>24.51</td>
+<td><span style="white-space:pre-wrap">Severe </span></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><span style="white-space:pre-wrap">&gt;64 </span></td>
+<td><span style="white-space:pre-wrap">Male </span></td>
+<td>11</td>
+<td>13.2</td>
+<td>2020-01-01</td>
+<td>22.16</td>
+<td><span style="white-space:pre-wrap">Severe </span></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><span style="white-space:pre-wrap">&lt;50 </span></td>
+<td>Female</td>
+<td>2</td>
+<td>38.0</td>
+<td>2020-08-11</td>
+<td>29.04</td>
+<td><span style="white-space:pre-wrap">Mild </span></td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><span style="white-space:pre-wrap">&gt;64 </span></td>
+<td><span style="white-space:pre-wrap">Male </span></td>
+<td>24</td>
+<td>15.0</td>
+<td>2019-03-12</td>
+<td>25.83</td>
+<td>Moderate</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td><span style="white-space:pre-wrap">&gt;64 </span></td>
+<td>Female</td>
+<td>6</td>
+<td>10.0</td>
+<td>2020-06-01</td>
+<td>30.86</td>
+<td>Critical</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td><span style="white-space:pre-wrap">&gt;64 </span></td>
+<td>Female</td>
+<td>5</td>
+<td>40.5</td>
+<td>2020-04-28</td>
+<td>28.16</td>
+<td><span style="white-space:pre-wrap">Mild </span></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><span style="white-space:pre-wrap">&gt;64 </span></td>
+<td><span style="white-space:pre-wrap">Male </span></td>
+<td>6</td>
+<td>10.2</td>
+<td>2019-10-01</td>
+<td>24.51</td>
+<td><span style="white-space:pre-wrap">Severe </span></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>50-64</td>
+<td>Female</td>
+<td>11</td>
+<td>25.5</td>
+<td>2020-01-01</td>
+<td>22.16</td>
+<td>Moderate</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>tibble [10 × 8] (S3: tbl_df/tbl/data.frame)
+ $ Patient                                                        : num [1:10] 1 2 3 4 5 6 7 8 9 10
+ $ Age group                                                      : chr [1:10] "&gt;64" "&gt;64" "&gt;64" "&gt;64" ...
+ $ Gender                                                         : chr [1:10] "Female" "Female" "Female" "Male" ...
+ $ Hospitalization length (days)                                  : num [1:10] 7 10 27 11 2 24 6 5 6 11
+ $ Pre-infection 25(OH)D level (ng/mL)                            : num [1:10] 10 7.6 32.4 13.2 38 15 10 40.5 10.2 25.5
+ $ Date of 25(OH)D test                                           : POSIXct[1:10], format: "2020-09-01" "2019-10-01" ...
+ $ Predicted monthly mean of 25(OH)D at the mesurment date (ng/mL): num [1:10] 26.8 24.5 24.5 22.2 29 ...
+ $ Maximal degree of severity during hospitalization              : chr [1:10] "Severe" "Severe" "Severe" "Severe" ...</code></pre>
+</div>
+</div>
+<div id="2c1f7830-b053-4bd9-b34e-3cae14174c61" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="do">### Installiere das Paket dplyr wenn nötig (muss nur 1 Mal gemacht werden)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="do">### mit dem Command: install.packages("dplyr")</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="do">### Lade das Paket dplyr ein</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="do">### Q1: Prozentsatz der Patienten, die älter als 64 Jahre sind</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="do">## Lösung 1: filtere nur die Zeile von der Daten raus, wo es "&gt;64" bei der Spalte `Age group` gibt. Dann berechne den Prozentsatz</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtere den Dataframe, um nur die Zeile mit `Age group` gleich "&gt;64" ist </span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co"># und speichere das Ergebnis in der Variable `old_patients_df`</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>old_patients_df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="st">`</span><span class="at">Age group</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"&gt;64"</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Zähle die Patienten im Dataframe old_patients_df und speichere das Ergebnis in der Variable `number_old_patients`</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>number_old_patients <span class="ot">&lt;-</span> <span class="fu">nrow</span>(old_patients_df)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Berechne die gesamte Anzahl der Patienten und speichere das Ergebnis in der Variable `number_all_patients`</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>number_all_patients <span class="ot">&lt;-</span> <span class="fu">nrow</span>(df)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Berechne den Prozensatz der Patienten, die älter als 64 Jahre sind</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>(number_old_patients <span class="sc">/</span> number_all_patients) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Oder drucke den ganzen Satz:</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(<span class="st">"Percentage of patients older than 64y: "</span>, (number_old_patients <span class="sc">/</span> number_all_patients) <span class="sc">*</span> <span class="dv">100</span>, <span class="st">"%"</span>)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="do">## Lösung 2: berechne zuerst den Prozentsatz für jede Altergruppe, dann nehme den Wert für die Gruppe "&gt;64"</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Zähle die Patienten für jede Altergruppe und speichere das Ergebnis in der Variable `count_age_group`</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>count_age_group <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">count</span>(<span class="st">`</span><span class="at">Age group</span><span class="st">`</span>)</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Berechne die gesamte Anzahl der Patienten und speichere das Ergebnis in der Variable `number_of_patiens`</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>number_of_patients <span class="ot">&lt;-</span> <span class="fu">nrow</span>(df)</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Berechne den Prozentsatz der Patienten in jeder Altergruppe</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>count_age_group<span class="sc">$</span>percentage <span class="ot">&lt;-</span> (count_age_group<span class="sc">$</span>n <span class="sc">/</span> number_of_patients)<span class="sc">*</span><span class="dv">100</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>count_age_group</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Drucke nur den Prozentsatz der Patienten, die älter als 64 Jahre sind</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>count_age_group[count_age_group<span class="sc">$</span><span class="st">`</span><span class="at">Age group</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"&gt;64"</span>,]<span class="sc">$</span>percentage</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="co"># Oder drucke den ganzen Satz:</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(<span class="st">"Percentage of patients older than 64y: "</span>, count_age_group[count_age_group<span class="sc">$</span><span class="st">`</span><span class="at">Age group</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"&gt;64"</span>,]<span class="sc">$</span>percentage, <span class="st">"%"</span>)</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a><span class="do">### Q2: durchschnittliche Krankenhausaufenthaltsdauer</span></span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(df<span class="sc">$</span><span class="st">`</span><span class="at">Hospitalization length (days)</span><span class="st">`</span>)</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a><span class="do">### Q3: Welche Gruppe von Patienten weist den schwereren (severe) Schweregrad auf?</span></span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(<span class="st">`</span><span class="at">Maximal degree of severity during hospitalization</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Severe"</span>)</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a><span class="co"># oder</span></span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span><span class="st">`</span><span class="at">Maximal degree of severity during hospitalization</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Severe"</span>,]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+80
+</div>
+<div class="cell-output cell-output-display">
+<span style="white-space:pre-wrap">'Percentage of patients older than 64y:  80 %'</span>
+</div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A tibble: 3 × 3</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Age group</th>
+<th data-quarto-table-cell-role="th" scope="col">n</th>
+<th data-quarto-table-cell-role="th" scope="col">percentage</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>50-64</td>
+<td>1</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td><span style="white-space:pre-wrap">&lt;50 </span></td>
+<td>1</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td><span style="white-space:pre-wrap">&gt;64 </span></td>
+<td>8</td>
+<td>80</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-display">
+80
+</div>
+<div class="cell-output cell-output-display">
+<span style="white-space:pre-wrap">'Percentage of patients older than 64y:  80 %'</span>
+</div>
+<div class="cell-output cell-output-display">
+10.9
+</div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A tibble: 5 × 8</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Patient</th>
+<th data-quarto-table-cell-role="th" scope="col">Age group</th>
+<th data-quarto-table-cell-role="th" scope="col">Gender</th>
+<th data-quarto-table-cell-role="th" scope="col">Hospitalization length (days)</th>
+<th data-quarto-table-cell-role="th" scope="col">Pre-infection 25(OH)D level (ng/mL)</th>
+<th data-quarto-table-cell-role="th" scope="col">Date of 25(OH)D test</th>
+<th data-quarto-table-cell-role="th" scope="col">Predicted monthly mean of 25(OH)D at the mesurment date (ng/mL)</th>
+<th data-quarto-table-cell-role="th" scope="col">Maximal degree of severity during hospitalization</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dttm&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>&gt;64</td>
+<td>Female</td>
+<td>7</td>
+<td>10.0</td>
+<td>2020-09-01</td>
+<td>26.84</td>
+<td>Severe</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>&gt;64</td>
+<td>Female</td>
+<td>10</td>
+<td>7.6</td>
+<td>2019-10-01</td>
+<td>24.51</td>
+<td>Severe</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>&gt;64</td>
+<td>Female</td>
+<td>27</td>
+<td>32.4</td>
+<td>2019-10-12</td>
+<td>24.51</td>
+<td>Severe</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>&gt;64</td>
+<td><span style="white-space:pre-wrap">Male </span></td>
+<td>11</td>
+<td>13.2</td>
+<td>2020-01-01</td>
+<td>22.16</td>
+<td>Severe</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>&gt;64</td>
+<td><span style="white-space:pre-wrap">Male </span></td>
+<td>6</td>
+<td>10.2</td>
+<td>2019-10-01</td>
+<td>24.51</td>
+<td>Severe</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A tibble: 5 × 8</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Patient</th>
+<th data-quarto-table-cell-role="th" scope="col">Age group</th>
+<th data-quarto-table-cell-role="th" scope="col">Gender</th>
+<th data-quarto-table-cell-role="th" scope="col">Hospitalization length (days)</th>
+<th data-quarto-table-cell-role="th" scope="col">Pre-infection 25(OH)D level (ng/mL)</th>
+<th data-quarto-table-cell-role="th" scope="col">Date of 25(OH)D test</th>
+<th data-quarto-table-cell-role="th" scope="col">Predicted monthly mean of 25(OH)D at the mesurment date (ng/mL)</th>
+<th data-quarto-table-cell-role="th" scope="col">Maximal degree of severity during hospitalization</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dttm&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>&gt;64</td>
+<td>Female</td>
+<td>7</td>
+<td>10.0</td>
+<td>2020-09-01</td>
+<td>26.84</td>
+<td>Severe</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>&gt;64</td>
+<td>Female</td>
+<td>10</td>
+<td>7.6</td>
+<td>2019-10-01</td>
+<td>24.51</td>
+<td>Severe</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>&gt;64</td>
+<td>Female</td>
+<td>27</td>
+<td>32.4</td>
+<td>2019-10-12</td>
+<td>24.51</td>
+<td>Severe</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>&gt;64</td>
+<td><span style="white-space:pre-wrap">Male </span></td>
+<td>11</td>
+<td>13.2</td>
+<td>2020-01-01</td>
+<td>22.16</td>
+<td>Severe</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>&gt;64</td>
+<td><span style="white-space:pre-wrap">Male </span></td>
+<td>6</td>
+<td>10.2</td>
+<td>2019-10-01</td>
+<td>24.51</td>
+<td>Severe</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>(AUFGABE SEMINAR 4) Mit den Daten aus dem Paper</strong></p>
+<div id="5f76c9c6-fb9c-4db3-a5eb-463fb909dfac" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Daten einlesen</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># OPTIONAL: df &lt;- read.csv("data/data.csv", header = TRUE, stringsAsFactors = FALSE, dec = ".")</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read_xlsx</span>(<span class="st">"data/data.xlsx"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>date_test <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(df<span class="sc">$</span>date_test , <span class="at">format =</span> <span class="st">"%d.%m.%y"</span>) <span class="co"># konvertiere %d.%m.%y zu richtigem R-Daten Format</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>tibble [255 × 25] (S3: tbl_df/tbl/data.frame)
+ $ patient                               : num [1:255] 1 2 3 4 5 6 7 8 9 10 ...
+ $ age                                   : num [1:255] 3 3 3 2 3 3 3 3 3 3 ...
+ $ gender                                : num [1:255] 0 1 1 0 0 1 0 0 0 1 ...
+ $ religion                              : chr [1:255] "1" "6" "1" "2" ...
+ $ max_severity_hospitalization          : num [1:255] 1 0 0 1 0 1 2 2 1 1 ...
+ $ max_severity_cat                      : num [1:255] 0 0 0 0 0 0 1 1 0 0 ...
+ $ bmi                                   : num [1:255] 0 1 0 0 0 0 0 0 0 0 ...
+ $ date_test                             : Date[1:255], format: "2019-09-22" "2018-06-25" ...
+ $ month_exam                            : num [1:255] 9 6 4 10 6 7 5 4 8 11 ...
+ $ month_hospitalization                 : num [1:255] 10 4 10 11 7 12 1 7 9 9 ...
+ $ death_hospitalization                 : num [1:255] 0 0 0 0 0 0 1 0 0 1 ...
+ $ copd                                  : num [1:255] 1 1 1 1 1 1 0 1 1 1 ...
+ $ chf                                   : num [1:255] 0 0 0 0 0 0 0 1 0 0 ...
+ $ cihd                                  : num [1:255] 0 1 0 0 0 1 0 0 0 0 ...
+ $ htn                                   : num [1:255] 1 1 1 1 1 1 0 1 1 1 ...
+ $ crf                                   : num [1:255] 0 0 0 0 0 1 0 0 0 1 ...
+ $ dm                                    : num [1:255] 1 1 0 1 0 0 0 0 1 1 ...
+ $ hopitalization_days                   : num [1:255] 3 13 6 8 10 7 3 26 22 21 ...
+ $ pre_ohd                               : num [1:255] 17.3 42 34.2 17.2 18.5 21.7 6.8 16.2 37 21 ...
+ $ pre_ohd_cat                           : num [1:255] 1 4 3 1 1 2 1 1 3 2 ...
+ $ predicted_ohd_annual_mean             : num [1:255] 16.8 37.5 32.4 19 14 ...
+ $ predicted_ohd_annual_mean_cat         : num [1:255] 1 3 3 1 1 1 1 1 3 2 ...
+ $ predicted_ohd_measure_date            : num [1:255] 26.8 30.9 28.2 24.5 30.9 ...
+ $ predicted_ohd_hospitalization_date    : chr [1:255] "14.97" "39.299999999999997" "30.54" "15.36" ...
+ $ predicted_ohd_hospitalization_date_cat: num [1:255] 1 3 3 1 1 1 1 1 3 2 ...</code></pre>
+</div>
+</div>
+<div id="fafa7ad6-4fc5-478b-a08f-5c215fbaee23" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>religion <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(df<span class="sc">$</span>religion)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>predicted_ohd_hospitalization_date <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(df<span class="sc">$</span>predicted_ohd_hospitalization_date)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning message in eval(expr, envir, enclos):
+“NAs durch Umwandlung erzeugt”</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>tibble [255 × 25] (S3: tbl_df/tbl/data.frame)
+ $ patient                               : num [1:255] 1 2 3 4 5 6 7 8 9 10 ...
+ $ age                                   : num [1:255] 3 3 3 2 3 3 3 3 3 3 ...
+ $ gender                                : num [1:255] 0 1 1 0 0 1 0 0 0 1 ...
+ $ religion                              : num [1:255] 1 6 1 2 1 1 2 2 2 2 ...
+ $ max_severity_hospitalization          : num [1:255] 1 0 0 1 0 1 2 2 1 1 ...
+ $ max_severity_cat                      : num [1:255] 0 0 0 0 0 0 1 1 0 0 ...
+ $ bmi                                   : num [1:255] 0 1 0 0 0 0 0 0 0 0 ...
+ $ date_test                             : Date[1:255], format: "2019-09-22" "2018-06-25" ...
+ $ month_exam                            : num [1:255] 9 6 4 10 6 7 5 4 8 11 ...
+ $ month_hospitalization                 : num [1:255] 10 4 10 11 7 12 1 7 9 9 ...
+ $ death_hospitalization                 : num [1:255] 0 0 0 0 0 0 1 0 0 1 ...
+ $ copd                                  : num [1:255] 1 1 1 1 1 1 0 1 1 1 ...
+ $ chf                                   : num [1:255] 0 0 0 0 0 0 0 1 0 0 ...
+ $ cihd                                  : num [1:255] 0 1 0 0 0 1 0 0 0 0 ...
+ $ htn                                   : num [1:255] 1 1 1 1 1 1 0 1 1 1 ...
+ $ crf                                   : num [1:255] 0 0 0 0 0 1 0 0 0 1 ...
+ $ dm                                    : num [1:255] 1 1 0 1 0 0 0 0 1 1 ...
+ $ hopitalization_days                   : num [1:255] 3 13 6 8 10 7 3 26 22 21 ...
+ $ pre_ohd                               : num [1:255] 17.3 42 34.2 17.2 18.5 21.7 6.8 16.2 37 21 ...
+ $ pre_ohd_cat                           : num [1:255] 1 4 3 1 1 2 1 1 3 2 ...
+ $ predicted_ohd_annual_mean             : num [1:255] 16.8 37.5 32.4 19 14 ...
+ $ predicted_ohd_annual_mean_cat         : num [1:255] 1 3 3 1 1 1 1 1 3 2 ...
+ $ predicted_ohd_measure_date            : num [1:255] 26.8 30.9 28.2 24.5 30.9 ...
+ $ predicted_ohd_hospitalization_date    : num [1:255] 15 39.3 30.5 15.4 18.1 ...
+ $ predicted_ohd_hospitalization_date_cat: num [1:255] 1 3 3 1 1 1 1 1 3 2 ...</code></pre>
+</div>
+</div>
+<div id="51ee68d3-510c-4ac3-ba5d-48c9fc4284f9" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A tibble: 6 × 25</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">patient</th>
+<th data-quarto-table-cell-role="th" scope="col">age</th>
+<th data-quarto-table-cell-role="th" scope="col">gender</th>
+<th data-quarto-table-cell-role="th" scope="col">religion</th>
+<th data-quarto-table-cell-role="th" scope="col">max_severity_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">max_severity_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">bmi</th>
+<th data-quarto-table-cell-role="th" scope="col">date_test</th>
+<th data-quarto-table-cell-role="th" scope="col">month_exam</th>
+<th data-quarto-table-cell-role="th" scope="col">month_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">⋯</th>
+<th data-quarto-table-cell-role="th" scope="col">crf</th>
+<th data-quarto-table-cell-role="th" scope="col">dm</th>
+<th data-quarto-table-cell-role="th" scope="col">hopitalization_days</th>
+<th data-quarto-table-cell-role="th" scope="col">pre_ohd</th>
+<th data-quarto-table-cell-role="th" scope="col">pre_ohd_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_annual_mean</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_annual_mean_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_measure_date</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_hospitalization_date</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_hospitalization_date_cat</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;date&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">⋯</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2019-09-22</td>
+<td>9</td>
+<td>10</td>
+<td>⋯</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>17.3</td>
+<td>1</td>
+<td>16.79522</td>
+<td>1</td>
+<td>26.83898</td>
+<td>14.97</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2018-06-25</td>
+<td>6</td>
+<td>4</td>
+<td>⋯</td>
+<td>0</td>
+<td>1</td>
+<td>13</td>
+<td>42.0</td>
+<td>4</td>
+<td>37.46979</td>
+<td>3</td>
+<td>30.86441</td>
+<td>39.30</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>2020-04-01</td>
+<td>4</td>
+<td>10</td>
+<td>⋯</td>
+<td>0</td>
+<td>0</td>
+<td>6</td>
+<td>34.2</td>
+<td>3</td>
+<td>32.37204</td>
+<td>3</td>
+<td>28.16216</td>
+<td>30.54</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2019-10-01</td>
+<td>10</td>
+<td>11</td>
+<td>⋯</td>
+<td>0</td>
+<td>1</td>
+<td>8</td>
+<td>17.2</td>
+<td>1</td>
+<td>19.02795</td>
+<td>1</td>
+<td>24.50625</td>
+<td>15.36</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>2019-06-18</td>
+<td>6</td>
+<td>7</td>
+<td>⋯</td>
+<td>0</td>
+<td>0</td>
+<td>10</td>
+<td>18.5</td>
+<td>1</td>
+<td>13.96979</td>
+<td>1</td>
+<td>30.86441</td>
+<td>18.15</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2020-07-01</td>
+<td>7</td>
+<td>12</td>
+<td>⋯</td>
+<td>1</td>
+<td>0</td>
+<td>7</td>
+<td>21.7</td>
+<td>2</td>
+<td>17.52434</td>
+<td>1</td>
+<td>30.50986</td>
+<td>12.99</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="b8773aab-7e2c-4a9c-8cf9-704b74ef8429" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A tibble: 6 × 25</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">patient</th>
+<th data-quarto-table-cell-role="th" scope="col">age</th>
+<th data-quarto-table-cell-role="th" scope="col">gender</th>
+<th data-quarto-table-cell-role="th" scope="col">religion</th>
+<th data-quarto-table-cell-role="th" scope="col">max_severity_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">max_severity_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">bmi</th>
+<th data-quarto-table-cell-role="th" scope="col">date_test</th>
+<th data-quarto-table-cell-role="th" scope="col">month_exam</th>
+<th data-quarto-table-cell-role="th" scope="col">month_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">⋯</th>
+<th data-quarto-table-cell-role="th" scope="col">crf</th>
+<th data-quarto-table-cell-role="th" scope="col">dm</th>
+<th data-quarto-table-cell-role="th" scope="col">hopitalization_days</th>
+<th data-quarto-table-cell-role="th" scope="col">pre_ohd</th>
+<th data-quarto-table-cell-role="th" scope="col">pre_ohd_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_annual_mean</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_annual_mean_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_measure_date</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_hospitalization_date</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_hospitalization_date_cat</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;date&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">⋯</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>250</td>
+<td>2</td>
+<td>1</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2019-12-01</td>
+<td>12</td>
+<td>1</td>
+<td>⋯</td>
+<td>0</td>
+<td>0</td>
+<td>4</td>
+<td>30.1</td>
+<td>3</td>
+<td>34.63020</td>
+<td>3</td>
+<td>21.80400</td>
+<td>30.45</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>251</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>2020-10-01</td>
+<td>10</td>
+<td>1</td>
+<td>⋯</td>
+<td>0</td>
+<td>0</td>
+<td>11</td>
+<td>12.9</td>
+<td>1</td>
+<td>14.72795</td>
+<td>1</td>
+<td>24.50625</td>
+<td>10.55</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>252</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2020-10-01</td>
+<td>10</td>
+<td>1</td>
+<td>⋯</td>
+<td>0</td>
+<td>0</td>
+<td>10</td>
+<td>19.8</td>
+<td>1</td>
+<td>21.62795</td>
+<td>2</td>
+<td>24.50625</td>
+<td>17.45</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>253</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>2020-10-01</td>
+<td>10</td>
+<td>2</td>
+<td>⋯</td>
+<td>0</td>
+<td>1</td>
+<td>6</td>
+<td>11.9</td>
+<td>1</td>
+<td>13.72795</td>
+<td>1</td>
+<td>24.50625</td>
+<td>11.03</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>⋯</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+</tr>
+<tr class="even">
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>⋯</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+<td>NA</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="3fc46119-c4e6-4d47-b8f3-98e6df294815" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Leere Zeile löschen</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> df[<span class="sc">!</span><span class="fu">is.na</span>(df<span class="sc">$</span>patient),]</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(df)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Eine Kopie erstellen</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>df_bkp <span class="ot">&lt;-</span> df <span class="co"># warum ist es wichtig?</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+253
+</div>
+</div>
+<div id="9dd863c0-7458-4dcf-88ac-df65a98504b2" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Lade dplyr</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<section id="aufgabe-a4.1" class="level2">
+<h2 class="anchored" data-anchor-id="aufgabe-a4.1">AUFGABE A4.1</h2>
+<p><strong>Berechnen den Mittelwert des vorgergesagten 25(OH)D-Spiegels über die Montate</strong></p>
+<p>Benötige Spalte: <code>month_exam</code> und <code>predicted_ohd_measure_date</code></p>
+<div id="4018fd65-a57a-456c-b534-694f10ae962c" class="cell" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Naiv Ansatz</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Nachteile: langsam</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(df[df<span class="sc">$</span>month_exam <span class="sc">==</span> <span class="dv">1</span>,]<span class="sc">$</span>predicted_ohd_measure_date)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(df[df<span class="sc">$</span>month_exam <span class="sc">==</span> <span class="dv">2</span>,]<span class="sc">$</span>predicted_ohd_measure_date)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(df[df<span class="sc">$</span>month_exam <span class="sc">==</span> <span class="dv">3</span>,]<span class="sc">$</span>predicted_ohd_measure_date)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+22.1585495746856
+</div>
+<div class="cell-output cell-output-display">
+23.631958376511
+</div>
+<div class="cell-output cell-output-display">
+25.829432374825
+</div>
+</div>
+<div id="ec065909-9cb5-4a66-be9c-fc5b83b2ae58" class="cell" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ansatz mit for-Schleife</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>months <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>)</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (month <span class="cf">in</span> months) {</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    avg_ohd <span class="ot">=</span> <span class="fu">mean</span>(df[df<span class="sc">$</span>month_exam <span class="sc">==</span> month,]<span class="sc">$</span>predicted_ohd_measure_date)</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(<span class="fu">paste</span>(month, avg_ohd))</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "1 22.1585495746856"
+[1] "2 23.631958376511"
+[1] "3 25.829432374825"
+[1] "4 28.1621601863911"
+[1] "5 30.0050892779384"
+[1] "6 30.8644082876791"
+[1] "7 30.5098633809124"
+[1] "8 29.036454579087"
+[1] "9 26.838980580773"
+[1] "10 24.5062527692069"
+[1] "11 22.6633236776596"
+[1] "12 21.8040046679189"</code></pre>
+</div>
+</div>
+<div id="5c02a57d-f3c1-4cf5-98fe-8a6a89ccaf56" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ansatz mit for-Schleife</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Ergebnis in einer Tabelle speichern</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>avg_ohd_monthly <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">matrix</span>(<span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">nrow =</span> <span class="dv">12</span>))</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>months <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (month <span class="cf">in</span> months) {</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    avg_ohd <span class="ot">=</span> <span class="fu">mean</span>(df[df<span class="sc">$</span>month_exam <span class="sc">==</span> month,]<span class="sc">$</span>predicted_ohd_measure_date)</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    avg_ohd_monthly[month,] <span class="ot">&lt;-</span> <span class="fu">c</span>(month, avg_ohd)</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(avg_ohd_monthly) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"month_exam"</span>, <span class="st">"avg_ohd"</span>)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>avg_ohd_monthly</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A data.frame: 12 × 2</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">month_exam</th>
+<th data-quarto-table-cell-role="th" scope="col">avg_ohd</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>22.15855</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>23.63196</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>25.82943</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>28.16216</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>30.00509</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>30.86441</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>30.50986</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>29.03645</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>26.83898</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>24.50625</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>22.66332</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>21.80400</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="4bd30cf6-22e0-4e37-b771-b0dcf7f91ce3" class="cell" data-execution_count="18">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Optimale Lösung:</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Ergebnisse direkt als Tabelle</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>df <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(month_exam) <span class="sc">%&gt;%</span> <span class="fu">summarize</span>(<span class="at">avg_ohd =</span> <span class="fu">round</span>(<span class="fu">mean</span>(predicted_ohd_measure_date), <span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A tibble: 12 × 2</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">month_exam</th>
+<th data-quarto-table-cell-role="th" scope="col">avg_ohd</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>22.16</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>23.63</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>25.83</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>28.16</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>30.01</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>30.86</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>30.51</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>29.04</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>26.84</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>24.51</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>22.66</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>21.80</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="aufgabe-a4.2" class="level2">
+<h2 class="anchored" data-anchor-id="aufgabe-a4.2">AUFGABE A4.2</h2>
+<p><strong>Berechnen den Min-/Max-Wert und den Median des 25(OH)D-Spiegels vor der Infektion innerhalb jeder Schweregradgruppe</strong></p>
+<p>Benötige Spalte: <code>pre_ohd</code> und <code>max_severity_hospitalization</code></p>
+<div id="ca5dc1cc-4d0e-4e2a-b094-5cf7753830af" class="cell" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Naiv Ansatz</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(df[df<span class="sc">$</span>max_severity_hospitalization <span class="sc">==</span> <span class="dv">0</span>, <span class="st">"pre_ohd"</span>])</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(df[df<span class="sc">$</span>max_severity_hospitalization <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"pre_ohd"</span>])</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(df[df<span class="sc">$</span>max_severity_hospitalization <span class="sc">==</span> <span class="dv">2</span>, <span class="st">"pre_ohd"</span>])</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(df[df<span class="sc">$</span>max_severity_hospitalization <span class="sc">==</span> <span class="dv">3</span>, <span class="st">"pre_ohd"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<pre><code>    pre_ohd     
+ Min.   :10.00  
+ 1st Qu.:31.05  
+ Median :34.20  
+ Mean   :38.54  
+ 3rd Qu.:45.77  
+ Max.   :83.60  </code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>    pre_ohd      
+ Min.   :  0.56  
+ 1st Qu.: 16.23  
+ Median : 18.95  
+ Mean   : 25.57  
+ 3rd Qu.: 23.32  
+ Max.   :158.00  </code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>    pre_ohd     
+ Min.   : 5.60  
+ 1st Qu.:10.00  
+ Median :11.30  
+ Mean   :14.86  
+ 3rd Qu.:13.20  
+ Max.   :67.40  </code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>    pre_ohd     
+ Min.   : 6.20  
+ 1st Qu.: 8.60  
+ Median :10.00  
+ Mean   :10.89  
+ 3rd Qu.:10.00  
+ Max.   :22.20  </code></pre>
+</div>
+</div>
+<div id="cbb15b8e-2a4a-4d3e-a41b-5dd8c417ec79" class="cell" data-execution_count="54">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Optimale Lösung</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>df <span class="sc">%&gt;%</span> </span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(max_severity_hospitalization) <span class="sc">%&gt;%</span> </span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>      <span class="at">min_ohd =</span> <span class="fu">min</span>(pre_ohd), <span class="at">max_ohd =</span> <span class="fu">max</span>(pre_ohd), </span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">median_ohd =</span> <span class="fu">median</span>(pre_ohd), <span class="at">mean_ohd =</span> <span class="fu">mean</span>(pre_ohd), <span class="at">sd_ohd =</span> <span class="fu">sd</span>(pre_ohd)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A tibble: 4 × 6</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">abc</th>
+<th data-quarto-table-cell-role="th" scope="col">min_ohd</th>
+<th data-quarto-table-cell-role="th" scope="col">max_ohd</th>
+<th data-quarto-table-cell-role="th" scope="col">median_ohd</th>
+<th data-quarto-table-cell-role="th" scope="col">mean_ohd</th>
+<th data-quarto-table-cell-role="th" scope="col">sd_ohd</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Critical</td>
+<td>6.20</td>
+<td>22.2</td>
+<td>10.00</td>
+<td>10.89231</td>
+<td>4.440244</td>
+</tr>
+<tr class="even">
+<td>Mild</td>
+<td>10.00</td>
+<td>83.6</td>
+<td>34.20</td>
+<td>38.53625</td>
+<td>15.438209</td>
+</tr>
+<tr class="odd">
+<td>Moderate</td>
+<td>0.56</td>
+<td>158.0</td>
+<td>18.95</td>
+<td>25.57047</td>
+<td>23.360902</td>
+</tr>
+<tr class="even">
+<td>Severe</td>
+<td>5.60</td>
+<td>67.4</td>
+<td>11.30</td>
+<td>14.85946</td>
+<td>11.608038</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="67f2e5c7-920f-4b44-91a4-b032e3391815" class="cell" data-execution_count="21">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (Extra) Boxplots</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Bereiche (min/max), Median, unteres und oberes Quartil</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>tmp_df <span class="ot">&lt;-</span> df[,<span class="fu">c</span>(<span class="st">"max_severity_hospitalization"</span>, <span class="st">"pre_ohd"</span>)]</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>tmp_df<span class="sc">$</span>max_severity_hospitalization <span class="ot">&lt;-</span> <span class="fu">as.factor</span>(tmp_df<span class="sc">$</span>max_severity_hospitalization)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tmp_df, <span class="fu">aes</span>(<span class="at">x =</span> max_severity_hospitalization, <span class="at">y =</span> pre_ohd, <span class="at">fill =</span> max_severity_hospitalization)) <span class="sc">+</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">16</span>), <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">16</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="solutions_files/figure-html/cell-17-output-1.png" width="420" height="420" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="aufgabe-a4.3" class="level2">
+<h2 class="anchored" data-anchor-id="aufgabe-a4.3">AUFGABE A4.3</h2>
+<p><strong>Tabelle 3: 25(OH)D-Spiegel stratifiziert nach der Schweregradkategorie der COVID-19-Erkrankung vor und nach der Cosinor-Korrektur für den jährlichen Mittelwert sowie das Hospitalisierungsdatum jedes Patienten.</strong></p>
+<section id="datenvorbereitung" class="level3">
+<h3 class="anchored" data-anchor-id="datenvorbereitung">Datenvorbereitung</h3>
+<div id="3943330c-002d-4490-bf4a-6ed0e5f27865" class="cell" data-execution_count="22">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A tibble: 6 × 25</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">patient</th>
+<th data-quarto-table-cell-role="th" scope="col">age</th>
+<th data-quarto-table-cell-role="th" scope="col">gender</th>
+<th data-quarto-table-cell-role="th" scope="col">religion</th>
+<th data-quarto-table-cell-role="th" scope="col">max_severity_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">max_severity_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">bmi</th>
+<th data-quarto-table-cell-role="th" scope="col">date_test</th>
+<th data-quarto-table-cell-role="th" scope="col">month_exam</th>
+<th data-quarto-table-cell-role="th" scope="col">month_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">⋯</th>
+<th data-quarto-table-cell-role="th" scope="col">crf</th>
+<th data-quarto-table-cell-role="th" scope="col">dm</th>
+<th data-quarto-table-cell-role="th" scope="col">hopitalization_days</th>
+<th data-quarto-table-cell-role="th" scope="col">pre_ohd</th>
+<th data-quarto-table-cell-role="th" scope="col">pre_ohd_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_annual_mean</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_annual_mean_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_measure_date</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_hospitalization_date</th>
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_hospitalization_date_cat</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;date&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">⋯</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2019-09-22</td>
+<td>9</td>
+<td>10</td>
+<td>⋯</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+<td>17.3</td>
+<td>1</td>
+<td>16.79522</td>
+<td>1</td>
+<td>26.83898</td>
+<td>14.97</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>3</td>
+<td>1</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2018-06-25</td>
+<td>6</td>
+<td>4</td>
+<td>⋯</td>
+<td>0</td>
+<td>1</td>
+<td>13</td>
+<td>42.0</td>
+<td>4</td>
+<td>37.46979</td>
+<td>3</td>
+<td>30.86441</td>
+<td>39.30</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>2020-04-01</td>
+<td>4</td>
+<td>10</td>
+<td>⋯</td>
+<td>0</td>
+<td>0</td>
+<td>6</td>
+<td>34.2</td>
+<td>3</td>
+<td>32.37204</td>
+<td>3</td>
+<td>28.16216</td>
+<td>30.54</td>
+<td>3</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2019-10-01</td>
+<td>10</td>
+<td>11</td>
+<td>⋯</td>
+<td>0</td>
+<td>1</td>
+<td>8</td>
+<td>17.2</td>
+<td>1</td>
+<td>19.02795</td>
+<td>1</td>
+<td>24.50625</td>
+<td>15.36</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>2019-06-18</td>
+<td>6</td>
+<td>7</td>
+<td>⋯</td>
+<td>0</td>
+<td>0</td>
+<td>10</td>
+<td>18.5</td>
+<td>1</td>
+<td>13.96979</td>
+<td>1</td>
+<td>30.86441</td>
+<td>18.15</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2020-07-01</td>
+<td>7</td>
+<td>12</td>
+<td>⋯</td>
+<td>1</td>
+<td>0</td>
+<td>7</td>
+<td>21.7</td>
+<td>2</td>
+<td>17.52434</td>
+<td>1</td>
+<td>30.50986</td>
+<td>12.99</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="b139efce-9834-4f66-9352-2f0acea85ffc" class="cell" data-execution_count="23">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Die aktuelle Kategorien der Krankheitschweregrad</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(<span class="fu">as.factor</span>(df<span class="sc">$</span>max_severity_hospitalization))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<style>
+.list-inline {list-style: none; margin:0; padding: 0}
+.list-inline>li {display: inline-block}
+.list-inline>li:not(:last-child)::after {content: "\00b7"; padding: 0 .5ex}
+</style>
+<ol class="list-inline"><li>'0'</li><li>'1'</li><li>'2'</li><li>'3'</li></ol>
+</div>
+</div>
+<div id="177a0a21-afee-4d3d-8779-55451a2c6068" class="cell" data-execution_count="24">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>df2 <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(df)</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>df2[df2<span class="sc">$</span>max_severity_hospitalization <span class="sc">==</span> <span class="dv">0</span>,]<span class="sc">$</span>max_severity_hospitalization <span class="ot">&lt;-</span> <span class="st">"Mild"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="6d18a2d8-3f0b-4954-891e-439fe144cb21" class="cell" data-execution_count="25">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Wandel die Krankheitsschweregradkategorien von 0,1,2,3 in Mild, Moderate, Severe and Critical</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(df) <span class="co"># sonst Fehlermeldung! </span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>max_severity_hospitalization <span class="sc">==</span> <span class="dv">0</span>,]<span class="sc">$</span>max_severity_hospitalization <span class="ot">&lt;-</span> <span class="st">"Mild"</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>max_severity_hospitalization <span class="sc">==</span> <span class="dv">1</span>,]<span class="sc">$</span>max_severity_hospitalization <span class="ot">&lt;-</span> <span class="st">"Moderate"</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>max_severity_hospitalization <span class="sc">==</span> <span class="dv">2</span>,]<span class="sc">$</span>max_severity_hospitalization <span class="ot">&lt;-</span> <span class="st">"Severe"</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>max_severity_hospitalization <span class="sc">==</span> <span class="dv">3</span>,]<span class="sc">$</span>max_severity_hospitalization <span class="ot">&lt;-</span> <span class="st">"Critical"</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(<span class="fu">as.factor</span>(df<span class="sc">$</span>max_severity_hospitalization))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<style>
+.list-inline {list-style: none; margin:0; padding: 0}
+.list-inline>li {display: inline-block}
+.list-inline>li:not(:last-child)::after {content: "\00b7"; padding: 0 .5ex}
+</style>
+<ol class="list-inline"><li>'Critical'</li><li>'Mild'</li><li>'Moderate'</li><li>'Severe'</li></ol>
+</div>
+</div>
+<div id="3cd9fe0e-6df8-469d-9bef-0b03e8a983ac" class="cell" data-execution_count="26">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Wandel die 25(OH)D-Spiegel-Kategorien vor der Infektion von 1,2,3,4 in &lt;20, 20-29.9, 30-39.9 und &gt;=40</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>pre_ohd_cat <span class="sc">==</span> <span class="dv">1</span>,]<span class="sc">$</span>pre_ohd_cat <span class="ot">&lt;-</span> <span class="st">"&lt;20"</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>pre_ohd_cat <span class="sc">==</span> <span class="dv">2</span>,]<span class="sc">$</span>pre_ohd_cat <span class="ot">&lt;-</span> <span class="st">"20-29.9"</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>pre_ohd_cat <span class="sc">==</span> <span class="dv">3</span>,]<span class="sc">$</span>pre_ohd_cat <span class="ot">&lt;-</span> <span class="st">"30-39.9"</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>pre_ohd_cat <span class="sc">==</span> <span class="dv">4</span>,]<span class="sc">$</span>pre_ohd_cat <span class="ot">&lt;-</span> <span class="st">"&gt;=40"</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="fu">levels</span>(<span class="fu">as.factor</span>(df<span class="sc">$</span>pre_ohd_cat))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<style>
+.list-inline {list-style: none; margin:0; padding: 0}
+.list-inline>li {display: inline-block}
+.list-inline>li:not(:last-child)::after {content: "\00b7"; padding: 0 .5ex}
+</style>
+<ol class="list-inline"><li>'20-29.9'</li><li>'30-39.9'</li><li>'&lt;20'</li><li>'&gt;=40'</li></ol>
+</div>
+</div>
+<div id="af8a328a-1ff5-44a8-8d79-6ddd868f87fb" class="cell" data-execution_count="27">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Wandel die Kategorien von dem vorhergesagten jährlichen Durchschnitt der 25(OH)D-Spiegel von 1,2,3,4 in &lt;20, 20-29.9, 30-39.9 und &gt;=40</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>predicted_ohd_annual_mean_cat <span class="sc">==</span> <span class="dv">1</span>,]<span class="sc">$</span>predicted_ohd_annual_mean_cat <span class="ot">&lt;-</span> <span class="st">"&lt;20"</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>predicted_ohd_annual_mean_cat <span class="sc">==</span> <span class="dv">2</span>,]<span class="sc">$</span>predicted_ohd_annual_mean_cat <span class="ot">&lt;-</span> <span class="st">"20-29.9"</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>predicted_ohd_annual_mean_cat <span class="sc">==</span> <span class="dv">3</span>,]<span class="sc">$</span>predicted_ohd_annual_mean_cat <span class="ot">&lt;-</span> <span class="st">"30-39.9"</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>predicted_ohd_annual_mean_cat <span class="sc">==</span> <span class="dv">4</span>,]<span class="sc">$</span>predicted_ohd_annual_mean_cat <span class="ot">&lt;-</span> <span class="st">"&gt;=40"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="9b208e5c-efb5-4c62-a562-c17b78ca24b0" class="cell" data-execution_count="28">
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Wandel die Kategorien von dem vorhergesagten 25(OH)D-Spiegel, korrigiert auf das Hospitalisierungsdatum, von 1,2,3,4 in &lt;20, 20-29.9, 30-39.9 und &gt;=40</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="sc">==</span> <span class="dv">1</span>,]<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="ot">&lt;-</span> <span class="st">"&lt;20"</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="sc">==</span> <span class="dv">2</span>,]<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="ot">&lt;-</span> <span class="st">"20-29.9"</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="sc">==</span> <span class="dv">3</span>,]<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="ot">&lt;-</span> <span class="st">"30-39.9"</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>df[df<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="sc">==</span> <span class="dv">4</span>,]<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="ot">&lt;-</span> <span class="st">"&gt;=40"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="das-25ohd-spiegel-vor-der-infektion-gruppiert-nach-schweregradkategorien" class="level3">
+<h3 class="anchored" data-anchor-id="das-25ohd-spiegel-vor-der-infektion-gruppiert-nach-schweregradkategorien">Das 25(OH)D-Spiegel vor der Infektion, gruppiert nach Schweregradkategorien</h3>
+<p>Diese Tabelle zeigt die Häufigkeit (in absoluten Zahlen und Prozenten) jeder Gruppe des Vitamin-D-Spiegels vor der Infektion in jeder Schweregradkategorie. Die erste Zeile zeigt zusätlich den medianen Wert des Vitamin-D-Spiegels vor der Infektion in jeder Schweregradkategorie.</p>
+<div id="e7a8505c-79e2-4677-a2f1-7399f2a57d91" class="cell" data-execution_count="29">
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="do">### Zähle Patienten in jeder Schwergradkategorie</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>severity_count_df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">count</span>(max_severity_hospitalization)</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(severity_count_df) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"max_severity_hospitalization"</span>, <span class="st">"total_count"</span>)</span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>severity_count_df</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A data.frame: 4 × 2</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">max_severity_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">total_count</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Critical</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>Mild</td>
+<td>80</td>
+</tr>
+<tr class="odd">
+<td>Moderate</td>
+<td>86</td>
+</tr>
+<tr class="even">
+<td>Severe</td>
+<td>74</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="6587db15-cf8f-4ed3-82b9-a9b0dd5f8be3" class="cell" data-execution_count="30">
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="do">### Zähle Patienten mit Vitamin-D-Spiegel-Gruppe 1 (&lt;20) für jede Schwergradkategorie</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>ohd_count_df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pre_ohd_cat <span class="sc">==</span> <span class="st">"&lt;20"</span>) <span class="sc">%&gt;%</span> <span class="fu">count</span>(max_severity_hospitalization)</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Kombiniere severity_count_df und ohd_1_df</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>ohd_count_df_combined <span class="ot">&lt;-</span> <span class="fu">merge</span>(severity_count_df, ohd_count_df, <span class="at">by =</span> <span class="st">"max_severity_hospitalization"</span>)</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>ohd_count_df_combined<span class="sc">$</span>percentage <span class="ot">&lt;-</span> <span class="fu">round</span>(ohd_count_df_combined<span class="sc">$</span>n <span class="sc">/</span> ohd_count_df_combined<span class="sc">$</span>total_count <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Sortiere die Schwergradkategorie</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>ohd_count_df_combined<span class="sc">$</span>max_severity_hospitalization <span class="ot">&lt;-</span> <span class="fu">factor</span>(ohd_count_df_combined<span class="sc">$</span>max_severity_hospitalization, <span class="at">levels=</span><span class="fu">c</span>(<span class="st">"Mild"</span>, <span class="st">"Moderate"</span>, <span class="st">"Severe"</span>, <span class="st">"Critical"</span>))</span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>ohd_count_df_combined[<span class="fu">order</span>(ohd_count_df_combined<span class="sc">$</span>max_severity_hospitalization),]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A data.frame: 4 × 4</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">max_severity_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">total_count</th>
+<th data-quarto-table-cell-role="th" scope="col">n</th>
+<th data-quarto-table-cell-role="th" scope="col">percentage</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;fct&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">2</td>
+<td>Mild</td>
+<td>80</td>
+<td>7</td>
+<td>8.8</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">3</td>
+<td>Moderate</td>
+<td>86</td>
+<td>50</td>
+<td>58.1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">4</td>
+<td>Severe</td>
+<td>74</td>
+<td>64</td>
+<td>86.5</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">1</td>
+<td>Critical</td>
+<td>13</td>
+<td>12</td>
+<td>92.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="f152710a-40d2-448c-a091-50f64d6e9d28" class="cell" data-execution_count="31">
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="do">### Zähle Patienten mit Vitamin-D-Spiegel-Gruppe 2 (20-29.9) für jede Schwergradkategorie</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>ohd_count_df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pre_ohd_cat <span class="sc">==</span> <span class="st">"20-29.9"</span>) <span class="sc">%&gt;%</span> <span class="fu">count</span>(max_severity_hospitalization)</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Kombiniere severity_count_df und ohd_1_df</span></span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>ohd_count_df_combined <span class="ot">&lt;-</span> <span class="fu">merge</span>(severity_count_df, ohd_count_df, <span class="at">by =</span> <span class="st">"max_severity_hospitalization"</span>)</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>ohd_count_df_combined<span class="sc">$</span>percentage <span class="ot">&lt;-</span> <span class="fu">round</span>(ohd_count_df_combined<span class="sc">$</span>n <span class="sc">/</span> ohd_count_df_combined<span class="sc">$</span>total_count <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Sortiere die Schwergradkategorie</span></span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>ohd_count_df_combined<span class="sc">$</span>max_severity_hospitalization <span class="ot">&lt;-</span> <span class="fu">factor</span>(ohd_count_df_combined<span class="sc">$</span>max_severity_hospitalization, <span class="at">levels=</span><span class="fu">c</span>(<span class="st">"Mild"</span>, <span class="st">"Moderate"</span>, <span class="st">"Severe"</span>, <span class="st">"Critical"</span>))</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>ohd_count_df_combined[<span class="fu">order</span>(ohd_count_df_combined<span class="sc">$</span>max_severity_hospitalization),]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A data.frame: 4 × 4</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">max_severity_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">total_count</th>
+<th data-quarto-table-cell-role="th" scope="col">n</th>
+<th data-quarto-table-cell-role="th" scope="col">percentage</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;fct&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">2</td>
+<td>Mild</td>
+<td>80</td>
+<td>8</td>
+<td>10.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">3</td>
+<td>Moderate</td>
+<td>86</td>
+<td>24</td>
+<td>27.9</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">4</td>
+<td>Severe</td>
+<td>74</td>
+<td>3</td>
+<td>4.1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">1</td>
+<td>Critical</td>
+<td>13</td>
+<td>1</td>
+<td>7.7</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="7f1e52e8-303a-4f90-a644-2ef7dd95074a" class="cell" data-execution_count="32">
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="do">### Schreibe eine Funktion</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>count_severity <span class="ot">&lt;-</span> <span class="cf">function</span>(data, ohd_cat) {</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Zähle Patienten in jeder Schwergradkategorie</span></span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>    severity_count_df <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span> <span class="fu">count</span>(max_severity_hospitalization)</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">colnames</span>(severity_count_df) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"max_severity_hospitalization"</span>, <span class="st">"total_count"</span>)</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Zähle Patienten mit Vitamin-D-Spiegel-Gruppe 2 (20-29.9) für jede Schwergradkategorie</span></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>    ohd_count_df <span class="ot">&lt;-</span> data <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pre_ohd_cat <span class="sc">==</span> ohd_cat) <span class="sc">%&gt;%</span> <span class="fu">count</span>(max_severity_hospitalization)</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Kombiniere severity_count_df und ohd_1_df</span></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>    ohd_count_df_combined <span class="ot">&lt;-</span> <span class="fu">merge</span>(severity_count_df, ohd_count_df, <span class="at">by =</span> <span class="st">"max_severity_hospitalization"</span>)</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>    ohd_count_df_combined<span class="sc">$</span>percentage <span class="ot">&lt;-</span> <span class="fu">round</span>(ohd_count_df_combined<span class="sc">$</span>n <span class="sc">/</span> ohd_count_df_combined<span class="sc">$</span>total_count <span class="sc">*</span> <span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Sortiere die Schwergradkategorie</span></span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>    ohd_count_df_combined<span class="sc">$</span>max_severity_hospitalization <span class="ot">&lt;-</span> <span class="fu">factor</span>(ohd_count_df_combined<span class="sc">$</span>max_severity_hospitalization, <span class="at">levels=</span><span class="fu">c</span>(<span class="st">"Mild"</span>, <span class="st">"Moderate"</span>, <span class="st">"Severe"</span>, <span class="st">"Critical"</span>))</span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">return</span>(ohd_count_df_combined[<span class="fu">order</span>(ohd_count_df_combined<span class="sc">$</span>max_severity_hospitalization),])</span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">"#### Pre 25-OH(D) levels from 30-39.9: "</span>)</span>
+<span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a><span class="fu">count_severity</span>(df, <span class="st">"30-39.9"</span>)</span>
+<span id="cb38-18"><a href="#cb38-18" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="st">"#### Pre 25-OH(D) levels more than 39.9: "</span>)</span>
+<span id="cb38-19"><a href="#cb38-19" aria-hidden="true" tabindex="-1"></a><span class="fu">count_severity</span>(df, <span class="st">"&gt;=40"</span>)</span>
+<span id="cb38-20"><a href="#cb38-20" aria-hidden="true" tabindex="-1"></a></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "#### Pre 25-OH(D) levels from 30-39.9: "</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A data.frame: 3 × 4</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">max_severity_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">total_count</th>
+<th data-quarto-table-cell-role="th" scope="col">n</th>
+<th data-quarto-table-cell-role="th" scope="col">percentage</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;fct&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">1</td>
+<td>Mild</td>
+<td>80</td>
+<td>37</td>
+<td>46.2</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">2</td>
+<td>Moderate</td>
+<td>86</td>
+<td>3</td>
+<td>3.5</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">3</td>
+<td>Severe</td>
+<td>74</td>
+<td>4</td>
+<td>5.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "#### Pre 25-OH(D) levels more than 39.9: "</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A data.frame: 3 × 4</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">max_severity_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">total_count</th>
+<th data-quarto-table-cell-role="th" scope="col">n</th>
+<th data-quarto-table-cell-role="th" scope="col">percentage</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;fct&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">1</td>
+<td>Mild</td>
+<td>80</td>
+<td>28</td>
+<td>35.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">2</td>
+<td>Moderate</td>
+<td>86</td>
+<td>9</td>
+<td>10.5</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">3</td>
+<td>Severe</td>
+<td>74</td>
+<td>3</td>
+<td>4.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="andere-lösung-ergebnisse-im-gleichen-format-wie-die-tabelle-im-paper" class="level4">
+<h4 class="anchored" data-anchor-id="andere-lösung-ergebnisse-im-gleichen-format-wie-die-tabelle-im-paper">### ANDERE LÖSUNG: Ergebnisse im gleichen Format wie die Tabelle im Paper</h4>
+<div id="abff6177-1114-4f27-8e11-6412974772e9" class="cell" data-execution_count="33">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Zähle jede Kombination zwischen der Vitamin-D-Spiegel-Gruppe und Schweregradkategorie</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>pre_ohd_severity_df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">count</span>(pre_ohd_cat, max_severity_hospitalization)</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(pre_ohd_severity_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A data.frame: 6 × 3</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">pre_ohd_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">max_severity_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">n</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">1</td>
+<td>20-29.9</td>
+<td>Critical</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">2</td>
+<td>20-29.9</td>
+<td>Mild</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">3</td>
+<td>20-29.9</td>
+<td>Moderate</td>
+<td>24</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">4</td>
+<td>20-29.9</td>
+<td>Severe</td>
+<td>3</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">5</td>
+<td>30-39.9</td>
+<td>Mild</td>
+<td>37</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">6</td>
+<td>30-39.9</td>
+<td>Moderate</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="6b76cf5a-2c26-4532-87a2-4142362dac79" class="cell" data-execution_count="34">
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Berechne die Gesamtanzahl der Proben für jede Schweregradkategorie</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>samples_per_severity_cat <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">table</span>(df<span class="sc">$</span>max_severity_hospitalization))</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(samples_per_severity_cat) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"max_severity_hospitalization"</span>,<span class="st">"total"</span>)</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(samples_per_severity_cat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  max_severity_hospitalization total
+1                     Critical    13
+2                         Mild    80
+3                     Moderate    86
+4                       Severe    74</code></pre>
+</div>
+</div>
+<div id="4179c4ee-0e70-4c9e-b863-f803f3981753" class="cell" data-execution_count="35">
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Füge die Gesamtanzahl der Proben jeder Wchweregradkategorie dem Dataframe "pre_ohd_severity_df" hinzu</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>pre_ohd_severity_df <span class="ot">&lt;-</span> <span class="fu">merge</span>(pre_ohd_severity_df, samples_per_severity_cat, <span class="at">by =</span> <span class="st">"max_severity_hospitalization"</span>, <span class="at">all.x =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(pre_ohd_severity_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A data.frame: 6 × 4</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">max_severity_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">pre_ohd_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">n</th>
+<th data-quarto-table-cell-role="th" scope="col">total</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">1</td>
+<td>Critical</td>
+<td>20-29.9</td>
+<td>1</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">2</td>
+<td>Critical</td>
+<td><span style="white-space:pre-wrap">&lt;20 </span></td>
+<td>12</td>
+<td>13</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">3</td>
+<td>Mild</td>
+<td>20-29.9</td>
+<td>8</td>
+<td>80</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">4</td>
+<td>Mild</td>
+<td>30-39.9</td>
+<td>37</td>
+<td>80</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">5</td>
+<td><span style="white-space:pre-wrap">Mild </span></td>
+<td><span style="white-space:pre-wrap">&gt;=40 </span></td>
+<td>28</td>
+<td>80</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">6</td>
+<td><span style="white-space:pre-wrap">Mild </span></td>
+<td><span style="white-space:pre-wrap">&lt;20 </span></td>
+<td>7</td>
+<td>80</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="1bbb09c8-61f0-4092-8fd9-2f1d35ccd729" class="cell" data-execution_count="36">
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Wandel die Anzahl der Proben jeder Gruppe des Vitamin-D-Spiegels von absoluten Zahl in Prozenten </span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>pre_ohd_severity_df<span class="sc">$</span>percentage <span class="ot">&lt;-</span> <span class="fu">round</span>((pre_ohd_severity_df<span class="sc">$</span>n <span class="sc">/</span> pre_ohd_severity_df<span class="sc">$</span>total)<span class="sc">*</span><span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(pre_ohd_severity_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A data.frame: 6 × 5</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">max_severity_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">pre_ohd_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">n</th>
+<th data-quarto-table-cell-role="th" scope="col">total</th>
+<th data-quarto-table-cell-role="th" scope="col">percentage</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">1</td>
+<td>Critical</td>
+<td>20-29.9</td>
+<td>1</td>
+<td>13</td>
+<td>7.7</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">2</td>
+<td>Critical</td>
+<td><span style="white-space:pre-wrap">&lt;20 </span></td>
+<td>12</td>
+<td>13</td>
+<td>92.3</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">3</td>
+<td>Mild</td>
+<td>20-29.9</td>
+<td>8</td>
+<td>80</td>
+<td>10.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">4</td>
+<td>Mild</td>
+<td>30-39.9</td>
+<td>37</td>
+<td>80</td>
+<td>46.2</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">5</td>
+<td><span style="white-space:pre-wrap">Mild </span></td>
+<td><span style="white-space:pre-wrap">&gt;=40 </span></td>
+<td>28</td>
+<td>80</td>
+<td>35.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">6</td>
+<td><span style="white-space:pre-wrap">Mild </span></td>
+<td><span style="white-space:pre-wrap">&lt;20 </span></td>
+<td>7</td>
+<td>80</td>
+<td>8.8</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="15b9624e-38c1-4ada-b867-8d56e7caeb28" class="cell" data-execution_count="37">
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Erstelle eine Spalte, um die absolute Anzahl und den Prozentsatz zu kombinieren</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>pre_ohd_severity_df<span class="sc">$</span>value <span class="ot">&lt;-</span> <span class="fu">paste0</span>(pre_ohd_severity_df<span class="sc">$</span>n, <span class="st">" ("</span>, pre_ohd_severity_df<span class="sc">$</span>percentage, <span class="st">")"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="8fc7df3f-b6cf-4b80-a9b9-f1000536fcf5" class="cell" data-execution_count="38">
+<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Unterteile das Dataframe, um nur die benötigten Spalten zu enthalten </span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>pre_ohd_severity_df_sub <span class="ot">&lt;-</span> pre_ohd_severity_df <span class="sc">%&gt;%</span> <span class="fu">select</span>(max_severity_hospitalization, pre_ohd_cat, value)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="eed50b73-57b9-4c23-b3bf-71cf47533adc" class="cell" data-execution_count="39">
+<div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Berechne den medianen Wert für Vitamin-D-Spiegel in jeder Krankheitschweregradkategorie</span></span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>median_pre_ohd_df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(max_severity_hospitalization) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="st">"median_pre_ohd"</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">median</span>(pre_ohd),<span class="dv">1</span>))</span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(median_pre_ohd_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A tibble: 4 × 2</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">max_severity_hospitalization</th>
+<th data-quarto-table-cell-role="th" scope="col">median_pre_ohd</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;dbl&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Critical</td>
+<td>10.0</td>
+</tr>
+<tr class="even">
+<td>Mild</td>
+<td>34.2</td>
+</tr>
+<tr class="odd">
+<td>Moderate</td>
+<td>19.0</td>
+</tr>
+<tr class="even">
+<td>Severe</td>
+<td>11.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="07d3877e-2922-4acf-ae4d-6a6589ee10d8" class="cell" data-execution_count="40">
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kombiniere beiden Dataframen pre_ohd_severity_df_sub und median_pre_ohd_df</span></span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>median_pre_ohd_df<span class="sc">$</span>pre_ohd_cat <span class="ot">&lt;-</span> <span class="st">"median"</span> <span class="co"># warum? "median" ist wie eine der pre-ohd Gruppen</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(median_pre_ohd_df) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"max_severity_hospitalization"</span>, <span class="st">"value"</span>, <span class="st">"pre_ohd_cat"</span>) <span class="co"># warum?</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>pre_ohd_severity_df_sub <span class="ot">&lt;-</span> <span class="fu">rbind</span>(pre_ohd_severity_df_sub, median_pre_ohd_df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="8a5e827e-fa33-442e-9c15-bc5f5b19c22b" class="cell" data-execution_count="41">
+<div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Konvertiere ein schmales (long) Dataframe in ein breitest (wide) Dataframe</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>pre_ohd_severity_dt <span class="ot">&lt;-</span> <span class="fu">as.data.table</span>(pre_ohd_severity_df_sub)</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>pre_ohd_severity_final_table <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">dcast</span>(pre_ohd_severity_dt, pre_ohd_cat <span class="sc">~</span> max_severity_hospitalization))</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>pre_ohd_severity_final_table[<span class="fu">is.na</span>(pre_ohd_severity_final_table)] <span class="ot">&lt;-</span> <span class="st">"0 (0.0)"</span></span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(pre_ohd_severity_final_table)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>
+Attache Paket: ‘data.table’
+
+
+Die folgenden Objekte sind maskiert von ‘package:dplyr’:
+
+    between, first, last
+
+</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  pre_ohd_cat  Critical      Mild  Moderate    Severe
+1     20-29.9   1 (7.7)    8 (10) 24 (27.9)   3 (4.1)
+2     30-39.9   0 (0.0) 37 (46.2)   3 (3.5)   4 (5.4)
+3         &lt;20 12 (92.3)   7 (8.8) 50 (58.1) 64 (86.5)
+4        &gt;=40   0 (0.0)   28 (35)  9 (10.5)   3 (4.1)
+5      median        10      34.2        19      11.3</code></pre>
+</div>
+</div>
+<div id="604fc6e0-29ad-488c-8a01-799203a841b8" class="cell" data-scrolled="true" data-execution_count="42">
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordne die Kategorien des Vitamin-D-Spiegels und der Schweregradkategorien neu an</span></span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>pre_ohd_severity_final_table<span class="sc">$</span>pre_ohd_cat <span class="ot">&lt;-</span> <span class="fu">factor</span>(pre_ohd_severity_final_table<span class="sc">$</span>pre_ohd_cat, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"median"</span>, <span class="st">"&lt;20"</span>, <span class="st">"20-29.9"</span>, <span class="st">"30-39.9"</span>, <span class="st">"&gt;=40"</span>))</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>col_order <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"pre_ohd_cat"</span>, <span class="st">"Mild"</span>, <span class="st">"Moderate"</span>, <span class="st">"Severe"</span>, <span class="st">"Critical"</span>)</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>pre_ohd_severity_final_table[, col_order] <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(pre_ohd_cat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A data.frame: 5 × 5</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">pre_ohd_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">Mild</th>
+<th data-quarto-table-cell-role="th" scope="col">Moderate</th>
+<th data-quarto-table-cell-role="th" scope="col">Severe</th>
+<th data-quarto-table-cell-role="th" scope="col">Critical</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;fct&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>median</td>
+<td>34.2</td>
+<td>19</td>
+<td>11.3</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td><span style="white-space:pre-wrap">&lt;20 </span></td>
+<td><span style="white-space:pre-wrap">7 (8.8) </span></td>
+<td>50 (58.1)</td>
+<td>64 (86.5)</td>
+<td>12 (92.3)</td>
+</tr>
+<tr class="odd">
+<td>20-29.9</td>
+<td>8 (10)</td>
+<td>24 (27.9)</td>
+<td>3 (4.1)</td>
+<td>1 (7.7)</td>
+</tr>
+<tr class="even">
+<td>30-39.9</td>
+<td>37 (46.2)</td>
+<td>3 (3.5)</td>
+<td>4 (5.4)</td>
+<td>0 (0.0)</td>
+</tr>
+<tr class="odd">
+<td><span style="white-space:pre-wrap">&gt;=40 </span></td>
+<td><span style="white-space:pre-wrap">28 (35) </span></td>
+<td>9 (10.5)</td>
+<td><span style="white-space:pre-wrap">3 (4.1) </span></td>
+<td><span style="white-space:pre-wrap">0 (0.0) </span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="25f31a51-7fb7-479a-bd43-536768f8f769" class="cell" data-execution_count="43">
+<div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (OPTIONAL) eine schnelle Methode zur Erstellung der Tabelle, wenn Prozentwerte und Medianwerte nicht benötigt werden</span></span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>stat_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame.matrix</span>(<span class="fu">xtabs</span>(<span class="sc">~</span> pre_ohd_cat <span class="sc">+</span> max_severity_hospitalization, <span class="at">data =</span> df))</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>stat_df<span class="sc">$</span>pre_ohd_cat <span class="ot">&lt;-</span> <span class="fu">rownames</span>(stat_df)</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>stat_df<span class="sc">$</span>pre_ohd_cat <span class="ot">&lt;-</span> <span class="fu">factor</span>(stat_df<span class="sc">$</span>pre_ohd_cat, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"median"</span>, <span class="st">"&lt;20"</span>, <span class="st">"20-29.9"</span>, <span class="st">"30-39.9"</span>, <span class="st">"&gt;=40"</span>))</span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>col_order <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"pre_ohd_cat"</span>, <span class="st">"Mild"</span>, <span class="st">"Moderate"</span>, <span class="st">"Severe"</span>, <span class="st">"Critical"</span>)</span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>stat_df[, col_order] <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(pre_ohd_cat) <span class="sc">%&gt;%</span> <span class="fu">select</span>(Mild, Moderate, Severe, Critical)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A data.frame: 4 × 4</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">Mild</th>
+<th data-quarto-table-cell-role="th" scope="col">Moderate</th>
+<th data-quarto-table-cell-role="th" scope="col">Severe</th>
+<th data-quarto-table-cell-role="th" scope="col">Critical</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;int&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">&lt;20</td>
+<td>7</td>
+<td>50</td>
+<td>64</td>
+<td>12</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">20-29.9</td>
+<td>8</td>
+<td>24</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" scope="row">30-39.9</td>
+<td>37</td>
+<td>3</td>
+<td>4</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th" scope="row">&gt;=40</td>
+<td>28</td>
+<td>9</td>
+<td>3</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="der-hypothesistest" class="level4">
+<h4 class="anchored" data-anchor-id="der-hypothesistest">Der Hypothesistest</h4>
+<p><strong>H0: Es gibt kein signifikanten Unterschied in den Vitamin-D-Spiegeln innerhalb der Schweregradkategorien</strong></p>
+<p>Wenn der Test signifikant ist (p-Wert &lt; 0,05), wird die Null-Hypothese abgelent. Das bedeutet, dass die Variablen zwischen den verglichenen Gruppen signifikant unterschiedlich sind.</p>
+<p>25(OH)D-Spiegel und Schweregradkategorien sind unabhängig Variablen =&gt; verwenden wir enweder den unabhängigen t-Test (wenn die Variablen normalverteilt sind), oder Mann-Whitney-U-Test (wenn die Variablen nicht normalverteilt sind)</p>
+<p>Hier müssen wir Mann-Whitney-U-Test (oder den Wilcoxon-Rangsummentest) benutzen.</p>
+<p>Wenn wir für mehr als 2 Gruppen testen (z.B. alle 4 Schweregragkategorien), müssen wir den Krusal-Wallis-Test, die erweiterte Version des Wilcoxon-Rangsummentests, verwenden.</p>
+<div id="89ce2d74-642e-4a3c-b68f-11895fdbd79d" class="cell" data-execution_count="44">
+<div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Überprüfe auf Normalverteilung</span></span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="co"># H0: die Variable sind normalverteilt</span></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Das heißt: wenn der Test signifikant ist (p-Wert &lt; 0.05), sind die Variable nicht normalverteilt</span></span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a>severity_cat <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Mild"</span>,<span class="st">"Moderate"</span>,<span class="st">"Severe"</span>,<span class="st">"Critical"</span>)</span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (cat <span class="cf">in</span> severity_cat) {</span>
+<span id="cb55-6"><a href="#cb55-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(cat)</span>
+<span id="cb55-7"><a href="#cb55-7" aria-hidden="true" tabindex="-1"></a>    tmp_df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pre_ohd_cat <span class="sc">!=</span> <span class="st">"&gt;=40"</span>, max_severity_hospitalization <span class="sc">==</span> cat)</span>
+<span id="cb55-8"><a href="#cb55-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(<span class="fu">shapiro.test</span>(tmp_df<span class="sc">$</span>pre_ohd))</span>
+<span id="cb55-9"><a href="#cb55-9" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Mild"
+
+    Shapiro-Wilk normality test
+
+data:  tmp_df$pre_ohd
+W = 0.82805, p-value = 2.893e-06
+
+[1] "Moderate"
+
+    Shapiro-Wilk normality test
+
+data:  tmp_df$pre_ohd
+W = 0.93322, p-value = 0.0005565
+
+[1] "Severe"
+
+    Shapiro-Wilk normality test
+
+data:  tmp_df$pre_ohd
+W = 0.67742, p-value = 3.308e-11
+
+[1] "Critical"
+
+    Shapiro-Wilk normality test
+
+data:  tmp_df$pre_ohd
+W = 0.76628, p-value = 0.002785
+</code></pre>
+</div>
+</div>
+<div id="77706812-e213-408c-afb3-138fb9a64a27" class="cell" data-execution_count="45">
+<div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Überprüfe auf Normalverteilung</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="co"># H0: die Variable sind normalverteilt</span></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Das heißt: wenn der Test signifikant ist (p-Wert &lt; 0.05), sind die Variable nicht normalverteilt</span></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>severity_cat <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>)</span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (cat <span class="cf">in</span> severity_cat) {</span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(cat)</span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>    tmp_df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(pre_ohd_cat <span class="sc">!=</span> <span class="st">"&gt;=40"</span>, max_severity_cat <span class="sc">==</span> cat)</span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(<span class="fu">shapiro.test</span>(tmp_df<span class="sc">$</span>pre_ohd))</span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0
+
+    Shapiro-Wilk normality test
+
+data:  tmp_df$pre_ohd
+W = 0.94277, p-value = 3.521e-05
+
+[1] 1
+
+    Shapiro-Wilk normality test
+
+data:  tmp_df$pre_ohd
+W = 0.68753, p-value = 4.439e-12
+</code></pre>
+</div>
+</div>
+<div id="2eb8ed91-2e4e-4821-88a8-1d923162ffc5" class="cell" data-execution_count="46">
+<div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Vergleiche die Vitamin-D-Spiegel vor der Infektion innerhalb aller Schweregradkategorien (Kruskal-Wallis-Test)</span></span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="co"># H0: Die 25(OH)D-Spiegel unerscheiden sich nicht signifikant zwichen allen 4 Schweregradkategorien</span></span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a><span class="fu">kruskal.test</span>(df[df<span class="sc">$</span>pre_ohd_cat <span class="sc">!=</span> <span class="st">"&gt;=40"</span>,]<span class="sc">$</span>pre_ohd, </span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>             df[df<span class="sc">$</span>pre_ohd_cat <span class="sc">!=</span> <span class="st">"&gt;=40"</span>,]<span class="sc">$</span>max_severity_hospitalization)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<pre><code>
+    Kruskal-Wallis rank sum test
+
+data:  df[df$pre_ohd_cat != "&gt;=40", ]$pre_ohd and df[df$pre_ohd_cat != "&gt;=40", ]$max_severity_hospitalization
+Kruskal-Wallis chi-squared = 116.32, df = 3, p-value &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<div id="b891fae1-d7f3-49e5-8a20-2fa5374c44a7" class="cell" data-execution_count="47">
+<div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Vergleiche die Vitamin-D-Spiegel vor der Infektion in 2 Schweregradkategorien-Gruppen (serve/critical vs mild/moderate) (Wilcoxon-Rangsumentest)</span></span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="co"># H0: Die 25(OH)D-Spiegel unerscheiden sich nicht signifikant zwichen 2 Gruppen der Schweregradkategorien</span></span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a><span class="fu">wilcox.test</span>(df[df<span class="sc">$</span>pre_ohd_cat <span class="sc">!=</span> <span class="st">"&gt;=40"</span>,]<span class="sc">$</span>pre_ohd, </span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a>            df[df<span class="sc">$</span>pre_ohd_cat <span class="sc">!=</span> <span class="st">"&gt;=40"</span>,]<span class="sc">$</span>max_severity_cat, </span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">alternative =</span> <span class="st">"two.sided"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<pre><code>
+    Wilcoxon rank sum test with continuity correction
+
+data:  df[df$pre_ohd_cat != "&gt;=40", ]$pre_ohd and df[df$pre_ohd_cat != "&gt;=40", ]$max_severity_cat
+W = 45285, p-value &lt; 2.2e-16
+alternative hypothesis: true location shift is not equal to 0</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="vorhergesagte-jährliche-durchschnitte-des-25ohd-spiegels-gruppiert-nach-schweregradkategorien" class="level3">
+<h3 class="anchored" data-anchor-id="vorhergesagte-jährliche-durchschnitte-des-25ohd-spiegels-gruppiert-nach-schweregradkategorien">Vorhergesagte jährliche Durchschnitte des 25(OH)D-Spiegels gruppiert nach Schweregradkategorien</h3>
+<div id="5de0e533-cfc2-45b7-bcc8-7cdd5fcadd36" class="cell" data-execution_count="48">
+<div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Zähle jede Kombination zwischen der Vitamin-D-Spiegel-Gruppe und Schweregradkategorie </span></span>
+<span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a>annual_ohd_severity_df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">count</span>(predicted_ohd_annual_mean_cat, max_severity_hospitalization)</span>
+<span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Berechne die Gesamtanzahl der Proben für jede Schweregradkategorie</span></span>
+<span id="cb63-4"><a href="#cb63-4" aria-hidden="true" tabindex="-1"></a>samples_per_severity_cat <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">table</span>(df<span class="sc">$</span>max_severity_hospitalization))</span>
+<span id="cb63-5"><a href="#cb63-5" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(samples_per_severity_cat) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"max_severity_hospitalization"</span>,<span class="st">"total"</span>)</span>
+<span id="cb63-6"><a href="#cb63-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Füge die Gesamtanzahl der Proben jeder Wchweregradkategorie dem Dataframe "annual_ohd_severity_df" hinzu</span></span>
+<span id="cb63-7"><a href="#cb63-7" aria-hidden="true" tabindex="-1"></a>annual_ohd_severity_df <span class="ot">&lt;-</span> <span class="fu">merge</span>(annual_ohd_severity_df, samples_per_severity_cat, <span class="at">by =</span> <span class="st">"max_severity_hospitalization"</span>, <span class="at">all.x =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb63-8"><a href="#cb63-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Wandel die Anzahl der Proben jeder Gruppe des Vitamin-D-Spiegels von absoluten Zahl in Prozenten </span></span>
+<span id="cb63-9"><a href="#cb63-9" aria-hidden="true" tabindex="-1"></a>annual_ohd_severity_df<span class="sc">$</span>percentage <span class="ot">&lt;-</span> <span class="fu">round</span>((annual_ohd_severity_df<span class="sc">$</span>n <span class="sc">/</span> annual_ohd_severity_df<span class="sc">$</span>total)<span class="sc">*</span><span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb63-10"><a href="#cb63-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Erstelle eine Spalte, um die absolute Anzahl und den Prozentsatz zu kombinieren</span></span>
+<span id="cb63-11"><a href="#cb63-11" aria-hidden="true" tabindex="-1"></a>annual_ohd_severity_df<span class="sc">$</span>value <span class="ot">&lt;-</span> <span class="fu">paste0</span>(annual_ohd_severity_df<span class="sc">$</span>n, <span class="st">" ("</span>, annual_ohd_severity_df<span class="sc">$</span>percentage, <span class="st">")"</span>)</span>
+<span id="cb63-12"><a href="#cb63-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Unterteile das Dataframe, um nur die benötigten Spalten zu enthalten </span></span>
+<span id="cb63-13"><a href="#cb63-13" aria-hidden="true" tabindex="-1"></a>annual_ohd_severity_df_sub <span class="ot">&lt;-</span> annual_ohd_severity_df <span class="sc">%&gt;%</span> <span class="fu">select</span>(max_severity_hospitalization, predicted_ohd_annual_mean_cat, value)</span>
+<span id="cb63-14"><a href="#cb63-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Berechne den medianen Wert für Vitamin-D-Spiegel in jeder Krankheitschweregradkategorie</span></span>
+<span id="cb63-15"><a href="#cb63-15" aria-hidden="true" tabindex="-1"></a>median_annual_ohd_df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(max_severity_hospitalization) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="st">"median_annual_ohd"</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">median</span>(predicted_ohd_annual_mean),<span class="dv">1</span>))</span>
+<span id="cb63-16"><a href="#cb63-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Kombiniere beiden Dataframen pre_ohd_severity_df_sub und median_annual_ohd_df</span></span>
+<span id="cb63-17"><a href="#cb63-17" aria-hidden="true" tabindex="-1"></a>median_annual_ohd_df<span class="sc">$</span>predicted_ohd_annual_mean_cat <span class="ot">&lt;-</span> <span class="st">"median"</span> <span class="co"># warum? "median" ist wie eine der ohd Gruppen</span></span>
+<span id="cb63-18"><a href="#cb63-18" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(median_annual_ohd_df) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"max_severity_hospitalization"</span>, <span class="st">"value"</span>, <span class="st">"predicted_ohd_annual_mean_cat"</span>) <span class="co"># warum?</span></span>
+<span id="cb63-19"><a href="#cb63-19" aria-hidden="true" tabindex="-1"></a>annual_ohd_severity_df_sub <span class="ot">&lt;-</span> <span class="fu">rbind</span>(annual_ohd_severity_df_sub, median_annual_ohd_df)</span>
+<span id="cb63-20"><a href="#cb63-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Konvertiere ein schmales (long) Dataframe in ein breitest (wide) Dataframe</span></span>
+<span id="cb63-21"><a href="#cb63-21" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb63-22"><a href="#cb63-22" aria-hidden="true" tabindex="-1"></a>annual_ohd_severity_dt <span class="ot">&lt;-</span> <span class="fu">as.data.table</span>(annual_ohd_severity_df_sub)</span>
+<span id="cb63-23"><a href="#cb63-23" aria-hidden="true" tabindex="-1"></a>annual_ohd_severity_final_table <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">dcast</span>(annual_ohd_severity_dt, predicted_ohd_annual_mean_cat <span class="sc">~</span> max_severity_hospitalization))</span>
+<span id="cb63-24"><a href="#cb63-24" aria-hidden="true" tabindex="-1"></a>annual_ohd_severity_final_table[<span class="fu">is.na</span>(annual_ohd_severity_final_table)] <span class="ot">&lt;-</span> <span class="st">"0 (0.0)"</span></span>
+<span id="cb63-25"><a href="#cb63-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordne die Kategorien des Vitamin-D-Spiegels und der Schweregradkategorien neu an</span></span>
+<span id="cb63-26"><a href="#cb63-26" aria-hidden="true" tabindex="-1"></a>annual_ohd_severity_final_table<span class="sc">$</span>predicted_ohd_annual_mean_cat <span class="ot">&lt;-</span> <span class="fu">factor</span>(annual_ohd_severity_final_table<span class="sc">$</span>predicted_ohd_annual_mean_cat, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"median"</span>, <span class="st">"&lt;20"</span>, <span class="st">"20-29.9"</span>, <span class="st">"30-39.9"</span>, <span class="st">"&gt;=40"</span>))</span>
+<span id="cb63-27"><a href="#cb63-27" aria-hidden="true" tabindex="-1"></a>col_order <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"predicted_ohd_annual_mean_cat"</span>, <span class="st">"Mild"</span>, <span class="st">"Moderate"</span>, <span class="st">"Severe"</span>, <span class="st">"Critical"</span>)</span>
+<span id="cb63-28"><a href="#cb63-28" aria-hidden="true" tabindex="-1"></a>annual_ohd_severity_final_table[, col_order] <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(predicted_ohd_annual_mean_cat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A data.frame: 5 × 5</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_annual_mean_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">Mild</th>
+<th data-quarto-table-cell-role="th" scope="col">Moderate</th>
+<th data-quarto-table-cell-role="th" scope="col">Severe</th>
+<th data-quarto-table-cell-role="th" scope="col">Critical</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;fct&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>median</td>
+<td>36.1</td>
+<td>19.4</td>
+<td>13</td>
+<td>11.8</td>
+</tr>
+<tr class="even">
+<td><span style="white-space:pre-wrap">&lt;20 </span></td>
+<td><span style="white-space:pre-wrap">7 (8.8) </span></td>
+<td>46 (53.5)</td>
+<td>64 (86.5)</td>
+<td>11 (84.6)</td>
+</tr>
+<tr class="odd">
+<td>20-29.9</td>
+<td>11 (13.8)</td>
+<td>26 (30.2)</td>
+<td>3 (4.1)</td>
+<td>2 (15.4)</td>
+</tr>
+<tr class="even">
+<td>30-39.9</td>
+<td>35 (43.8)</td>
+<td>5 (5.8)</td>
+<td>4 (5.4)</td>
+<td>0 (0.0)</td>
+</tr>
+<tr class="odd">
+<td><span style="white-space:pre-wrap">&gt;=40 </span></td>
+<td>27 (33.8)</td>
+<td>9 (10.5)</td>
+<td><span style="white-space:pre-wrap">3 (4.1) </span></td>
+<td><span style="white-space:pre-wrap">0 (0.0) </span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="0685fe41-d2f5-4244-b53a-d0fe70875a6e" class="cell" data-execution_count="49">
+<div class="sourceCode cell-code" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Überprüfe auf Normalverteilung</span></span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a><span class="co"># H0: die Variable sind normalverteilt</span></span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Das heißt: wenn der Test signifikant ist (p-Wert &lt; 0.05), sind die Variable nicht normalverteilt</span></span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>severity_cat <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Mild"</span>,<span class="st">"Moderate"</span>,<span class="st">"Severe"</span>,<span class="st">"Critical"</span>)</span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (cat <span class="cf">in</span> severity_cat) {</span>
+<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(cat)</span>
+<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a>    tmp_df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(predicted_ohd_annual_mean_cat <span class="sc">!=</span> <span class="st">"&gt;=40"</span>, max_severity_hospitalization <span class="sc">==</span> cat)</span>
+<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(<span class="fu">shapiro.test</span>(tmp_df<span class="sc">$</span>predicted_ohd_annual_mean))</span>
+<span id="cb64-9"><a href="#cb64-9" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Mild"
+
+    Shapiro-Wilk normality test
+
+data:  tmp_df$predicted_ohd_annual_mean
+W = 0.82528, p-value = 2.056e-06
+
+[1] "Moderate"
+
+    Shapiro-Wilk normality test
+
+data:  tmp_df$predicted_ohd_annual_mean
+W = 0.97656, p-value = 0.1658
+
+[1] "Severe"
+
+    Shapiro-Wilk normality test
+
+data:  tmp_df$predicted_ohd_annual_mean
+W = 0.8399, p-value = 2.8e-07
+
+[1] "Critical"
+
+    Shapiro-Wilk normality test
+
+data:  tmp_df$predicted_ohd_annual_mean
+W = 0.91472, p-value = 0.2127
+</code></pre>
+</div>
+</div>
+<div id="46c23307-b13e-4517-8657-0cd9ba4f8797" class="cell" data-execution_count="50">
+<div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Vergleiche die vorhergesagten jährlichen Durchschnitten des 25(OH)D-Spiegels in 4 Schweregradkategorien</span></span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a><span class="fu">kruskal.test</span>(df[df<span class="sc">$</span>predicted_ohd_annual_mean_cat <span class="sc">&lt;</span> <span class="dv">4</span>,]<span class="sc">$</span>predicted_ohd_annual_mean, </span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>             df[df<span class="sc">$</span>predicted_ohd_annual_mean_cat <span class="sc">&lt;</span> <span class="dv">4</span>,]<span class="sc">$</span>max_severity_hospitalization)</span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Vergleiche die vorhergesagten jährlichen Durchschnitten des 25(OH)D-Spiegels in 2 Gruppen der Schweregradkategorien</span></span>
+<span id="cb66-6"><a href="#cb66-6" aria-hidden="true" tabindex="-1"></a><span class="fu">wilcox.test</span>(df[df<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="sc">&lt;</span> <span class="dv">4</span>,]<span class="sc">$</span>predicted_ohd_annual_mean, </span>
+<span id="cb66-7"><a href="#cb66-7" aria-hidden="true" tabindex="-1"></a>            df[df<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="sc">&lt;</span> <span class="dv">4</span>,]<span class="sc">$</span>max_severity_cat, </span>
+<span id="cb66-8"><a href="#cb66-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">alternative =</span> <span class="st">"two.sided"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<pre><code>
+    Kruskal-Wallis rank sum test
+
+data:  df[df$predicted_ohd_annual_mean_cat &lt; 4, ]$predicted_ohd_annual_mean and df[df$predicted_ohd_annual_mean_cat &lt; 4, ]$max_severity_hospitalization
+Kruskal-Wallis chi-squared = 35.793, df = 3, p-value = 8.28e-08</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>
+    Wilcoxon rank sum test with continuity correction
+
+data:  df[df$predicted_ohd_hospitalization_date_cat &lt; 4, ]$predicted_ohd_annual_mean and df[df$predicted_ohd_hospitalization_date_cat &lt; 4, ]$max_severity_cat
+W = 6561, p-value &lt; 2.2e-16
+alternative hypothesis: true location shift is not equal to 0</code></pre>
+</div>
+</div>
+</section>
+<section id="vorhergesagte-25ohd-spiegel-korrigiert-auf-das-hospitalisierungsdatum-gruppiert-nach-schweregradkategorien" class="level3">
+<h3 class="anchored" data-anchor-id="vorhergesagte-25ohd-spiegel-korrigiert-auf-das-hospitalisierungsdatum-gruppiert-nach-schweregradkategorien">Vorhergesagte 25(OH)D-Spiegel, korrigiert auf das Hospitalisierungsdatum, gruppiert nach Schweregradkategorien</h3>
+<div id="892913af-abf8-48a1-a72e-9239bf44ffbc" class="cell" data-execution_count="51">
+<div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Zähle jede Kombination zwischen der Vitamin-D-Spiegel-Gruppe und Schweregradkategorie </span></span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>corrected_ohd_severity_df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">count</span>(predicted_ohd_hospitalization_date_cat, max_severity_hospitalization)</span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Berechne die Gesamtanzahl der Proben für jede Schweregradkategorie</span></span>
+<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a>samples_per_severity_cat <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">table</span>(df<span class="sc">$</span>max_severity_hospitalization))</span>
+<span id="cb69-5"><a href="#cb69-5" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(samples_per_severity_cat) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"max_severity_hospitalization"</span>,<span class="st">"total"</span>)</span>
+<span id="cb69-6"><a href="#cb69-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Füge die Gesamtanzahl der Proben jeder Wchweregradkategorie dem Dataframe "corrected_ohd_severity_df" hinzu</span></span>
+<span id="cb69-7"><a href="#cb69-7" aria-hidden="true" tabindex="-1"></a>corrected_ohd_severity_df <span class="ot">&lt;-</span> <span class="fu">merge</span>(corrected_ohd_severity_df, samples_per_severity_cat, <span class="at">by =</span> <span class="st">"max_severity_hospitalization"</span>, <span class="at">all.x =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb69-8"><a href="#cb69-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Wandel die Anzahl der Proben jeder Gruppe des Vitamin-D-Spiegels von absoluten Zahl in Prozenten </span></span>
+<span id="cb69-9"><a href="#cb69-9" aria-hidden="true" tabindex="-1"></a>corrected_ohd_severity_df<span class="sc">$</span>percentage <span class="ot">&lt;-</span> <span class="fu">round</span>((corrected_ohd_severity_df<span class="sc">$</span>n <span class="sc">/</span> corrected_ohd_severity_df<span class="sc">$</span>total)<span class="sc">*</span><span class="dv">100</span>, <span class="dv">1</span>)</span>
+<span id="cb69-10"><a href="#cb69-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Erstelle eine Spalte, um die absolute Anzahl und den Prozentsatz zu kombinieren</span></span>
+<span id="cb69-11"><a href="#cb69-11" aria-hidden="true" tabindex="-1"></a>corrected_ohd_severity_df<span class="sc">$</span>value <span class="ot">&lt;-</span> <span class="fu">paste0</span>(corrected_ohd_severity_df<span class="sc">$</span>n, <span class="st">" ("</span>, corrected_ohd_severity_df<span class="sc">$</span>percentage, <span class="st">")"</span>)</span>
+<span id="cb69-12"><a href="#cb69-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Unterteile das Dataframe, um nur die benötigten Spalten zu enthalten </span></span>
+<span id="cb69-13"><a href="#cb69-13" aria-hidden="true" tabindex="-1"></a>corrected_ohd_severity_df_sub <span class="ot">&lt;-</span> corrected_ohd_severity_df <span class="sc">%&gt;%</span> <span class="fu">select</span>(max_severity_hospitalization, predicted_ohd_hospitalization_date_cat, value)</span>
+<span id="cb69-14"><a href="#cb69-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Berechne den medianen Wert für Vitamin-D-Spiegel in jeder Krankheitschweregradkategorie</span></span>
+<span id="cb69-15"><a href="#cb69-15" aria-hidden="true" tabindex="-1"></a>median_corrected_ohd_df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">group_by</span>(max_severity_hospitalization) <span class="sc">%&gt;%</span> <span class="fu">summarise</span>(<span class="st">"median_annual_ohd"</span> <span class="ot">=</span> <span class="fu">round</span>(<span class="fu">median</span>(predicted_ohd_hospitalization_date),<span class="dv">1</span>))</span>
+<span id="cb69-16"><a href="#cb69-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Kombiniere beiden Dataframen corrected_ohd_severity_df_sub und median_corrected_ohd_df</span></span>
+<span id="cb69-17"><a href="#cb69-17" aria-hidden="true" tabindex="-1"></a>median_corrected_ohd_df<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="ot">&lt;-</span> <span class="st">"median"</span> <span class="co"># warum? "median" ist wie eine der ohd Gruppen</span></span>
+<span id="cb69-18"><a href="#cb69-18" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(median_corrected_ohd_df) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"max_severity_hospitalization"</span>, <span class="st">"value"</span>, <span class="st">"predicted_ohd_hospitalization_date_cat"</span>) <span class="co"># warum?</span></span>
+<span id="cb69-19"><a href="#cb69-19" aria-hidden="true" tabindex="-1"></a>corrected_ohd_severity_df_sub <span class="ot">&lt;-</span> <span class="fu">rbind</span>(corrected_ohd_severity_df_sub, median_corrected_ohd_df)</span>
+<span id="cb69-20"><a href="#cb69-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Konvertiere ein schmales (long) Dataframe in ein breitest (wide) Dataframe</span></span>
+<span id="cb69-21"><a href="#cb69-21" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span>
+<span id="cb69-22"><a href="#cb69-22" aria-hidden="true" tabindex="-1"></a>corrected_ohd_severity_dt <span class="ot">&lt;-</span> <span class="fu">as.data.table</span>(corrected_ohd_severity_df_sub)</span>
+<span id="cb69-23"><a href="#cb69-23" aria-hidden="true" tabindex="-1"></a>corrected_ohd_severity_final_table <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">dcast</span>(corrected_ohd_severity_dt, predicted_ohd_hospitalization_date_cat <span class="sc">~</span> max_severity_hospitalization))</span>
+<span id="cb69-24"><a href="#cb69-24" aria-hidden="true" tabindex="-1"></a>corrected_ohd_severity_final_table[<span class="fu">is.na</span>(corrected_ohd_severity_final_table)] <span class="ot">&lt;-</span> <span class="st">"0 (0.0)"</span></span>
+<span id="cb69-25"><a href="#cb69-25" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordne die Kategorien des Vitamin-D-Spiegels und der Schweregradkategorien neu an</span></span>
+<span id="cb69-26"><a href="#cb69-26" aria-hidden="true" tabindex="-1"></a>corrected_ohd_severity_final_table<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="ot">&lt;-</span> <span class="fu">factor</span>(corrected_ohd_severity_final_table<span class="sc">$</span>predicted_ohd_hospitalization_date_cat, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"median"</span>, <span class="st">"&lt;20"</span>, <span class="st">"20-29.9"</span>, <span class="st">"30-39.9"</span>, <span class="st">"&gt;=40"</span>))</span>
+<span id="cb69-27"><a href="#cb69-27" aria-hidden="true" tabindex="-1"></a>col_order <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"predicted_ohd_hospitalization_date_cat"</span>, <span class="st">"Mild"</span>, <span class="st">"Moderate"</span>, <span class="st">"Severe"</span>, <span class="st">"Critical"</span>)</span>
+<span id="cb69-28"><a href="#cb69-28" aria-hidden="true" tabindex="-1"></a>corrected_ohd_severity_final_table[, col_order] <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(predicted_ohd_hospitalization_date_cat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<caption>A data.frame: 5 × 5</caption>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">predicted_ohd_hospitalization_date_cat</th>
+<th data-quarto-table-cell-role="th" scope="col">Mild</th>
+<th data-quarto-table-cell-role="th" scope="col">Moderate</th>
+<th data-quarto-table-cell-role="th" scope="col">Severe</th>
+<th data-quarto-table-cell-role="th" scope="col">Critical</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" scope="col">&lt;fct&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+<th data-quarto-table-cell-role="th" scope="col">&lt;chr&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>median</td>
+<td>36.2</td>
+<td>18.1</td>
+<td>11.1</td>
+<td>10.9</td>
+</tr>
+<tr class="even">
+<td><span style="white-space:pre-wrap">&lt;20 </span></td>
+<td><span style="white-space:pre-wrap">6 (7.5) </span></td>
+<td>52 (60.5)</td>
+<td>63 (85.1)</td>
+<td>11 (84.6)</td>
+</tr>
+<tr class="odd">
+<td>20-29.9</td>
+<td>12 (15)</td>
+<td>18 (20.9)</td>
+<td>4 (5.4)</td>
+<td>2 (15.4)</td>
+</tr>
+<tr class="even">
+<td>30-39.9</td>
+<td>33 (41.2)</td>
+<td>8 (9.3)</td>
+<td>4 (5.4)</td>
+<td>0 (0.0)</td>
+</tr>
+<tr class="odd">
+<td><span style="white-space:pre-wrap">&gt;=40 </span></td>
+<td>29 (36.2)</td>
+<td><span style="white-space:pre-wrap">8 (9.3) </span></td>
+<td><span style="white-space:pre-wrap">3 (4.1) </span></td>
+<td><span style="white-space:pre-wrap">0 (0.0) </span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="0d8a5b39-1fc3-49ad-b6e8-db4fa0a60a2a" class="cell" data-execution_count="52">
+<div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Überprüfe auf Normalverteilung</span></span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="co"># H0: die Variable sind normalverteilt</span></span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Das heißt: wenn der Test signifikant ist (p-Wert &lt; 0.05), sind die Variable nicht normalverteilt</span></span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>severity_cat <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Mild"</span>,<span class="st">"Moderate"</span>,<span class="st">"Severe"</span>,<span class="st">"Critical"</span>)</span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (cat <span class="cf">in</span> severity_cat) {</span>
+<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(cat)</span>
+<span id="cb70-7"><a href="#cb70-7" aria-hidden="true" tabindex="-1"></a>    tmp_df <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(predicted_ohd_hospitalization_date_cat <span class="sc">!=</span> <span class="st">"&gt;=40"</span>, max_severity_hospitalization <span class="sc">==</span> cat)</span>
+<span id="cb70-8"><a href="#cb70-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">print</span>(<span class="fu">shapiro.test</span>(tmp_df<span class="sc">$</span>predicted_ohd_hospitalization_date))</span>
+<span id="cb70-9"><a href="#cb70-9" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Mild"
+
+    Shapiro-Wilk normality test
+
+data:  tmp_df$predicted_ohd_hospitalization_date
+W = 0.87845, p-value = 8.65e-05
+
+[1] "Moderate"
+
+    Shapiro-Wilk normality test
+
+data:  tmp_df$predicted_ohd_hospitalization_date
+W = 0.95485, p-value = 0.007561
+
+[1] "Severe"
+
+    Shapiro-Wilk normality test
+
+data:  tmp_df$predicted_ohd_hospitalization_date
+W = 0.87909, p-value = 5.58e-06
+
+[1] "Critical"
+
+    Shapiro-Wilk normality test
+
+data:  tmp_df$predicted_ohd_hospitalization_date
+W = 0.90215, p-value = 0.1431
+</code></pre>
+</div>
+</div>
+<div id="8b63323e-f4c7-4bfd-b22e-2859b5755081" class="cell" data-execution_count="53">
+<div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Vergleiche die vorhergesagten 25(OH)D-Spiegel korrigiert auf das Hospitalisierungsdatum in 4 Schweregradkategorien</span></span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a><span class="fu">kruskal.test</span>(df[df<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="sc">!=</span> <span class="st">"&gt;=40"</span>,]<span class="sc">$</span>predicted_ohd_hospitalization_date, </span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>             df[df<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="sc">!=</span> <span class="st">"&gt;=40"</span>,]<span class="sc">$</span>max_severity_hospitalization)</span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Vergleiche die vorhergesagten 25(OH)D-Spiegel korrigiert auf das Hospitalisierungsdatum in 2 Gruppen der Schweregradkategorien</span></span>
+<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a><span class="fu">wilcox.test</span>(df[df<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="sc">!=</span> <span class="st">"&gt;=40"</span>,]<span class="sc">$</span>predicted_ohd_hospitalization_date, </span>
+<span id="cb72-7"><a href="#cb72-7" aria-hidden="true" tabindex="-1"></a>            df[df<span class="sc">$</span>predicted_ohd_hospitalization_date_cat <span class="sc">!=</span> <span class="st">"&gt;=40"</span>,]<span class="sc">$</span>max_severity_cat, </span>
+<span id="cb72-8"><a href="#cb72-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">alternative =</span> <span class="st">"two.sided"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<pre><code>
+    Kruskal-Wallis rank sum test
+
+data:  df[df$predicted_ohd_hospitalization_date_cat != "&gt;=40", ]$predicted_ohd_hospitalization_date and df[df$predicted_ohd_hospitalization_date_cat != "&gt;=40", ]$max_severity_hospitalization
+Kruskal-Wallis chi-squared = 99.512, df = 3, p-value &lt; 2.2e-16</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>
+    Wilcoxon rank sum test with continuity correction
+
+data:  df[df$predicted_ohd_hospitalization_date_cat != "&gt;=40", ]$predicted_ohd_hospitalization_date and df[df$predicted_ohd_hospitalization_date_cat != "&gt;=40", ]$max_severity_cat
+W = 44775, p-value &lt; 2.2e-16
+alternative hypothesis: true location shift is not equal to 0</code></pre>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
