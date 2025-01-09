@@ -1,0 +1,31 @@
+---
+title: "Grundlagen von R - Paket installieren und laden"
+---
+
+Ein R-Paket ist eine Sammlung von Funktionen, Datensätzen und Dokumentationen, die in einer standardisierten Struktur organisiert sind und erweitert die Funktionalität der R-Programmiersprache. Pakete ermöglichen es Benutzern, spezielle Aufgaben effizienter zu erledigen, ohne alles von Grund auf neu schreiben zu müssen. Sie können beispielsweise Werkzeuge für statistische Analysen, Datenvisualisierung, maschinelles Lernen und viele andere Anwendungen enthalten.
+
+# Paket installieren
+
+::: {.callout-caution icon=false title="Beispiele"}
+```{r, error=TRUE}
+# Einzelnes Paket installieren 
+install.packages("ggplot2")
+# Mehrere Pakete installieren 
+pakage_list <- c("dplyr", "data.table")
+install.packages(pakage_list)
+```
+:::
+
+# Paket laden
+
+Um die Funktionen eines Pakets in R nutzen zu können, muss das Paket zunächst geladen werden, nachdem es installiert wurde.
+
+::: {.callout-caution icon=false title="Beispiele"}
+```{r, error=TRUE}
+# Einzelnes Paket laden
+library(ggplot2)
+# Mehrere Pakete laden 
+pakage_list <- c("dplyr", "data.table")
+lapply(pakage_list, library, character.only=TRUE)
+```
+:::

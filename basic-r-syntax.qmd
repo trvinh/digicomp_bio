@@ -1,0 +1,154 @@
+---
+title: "Grundlagen von R - Syntax & Variablen"
+---
+
+# R Syntax
+
+Einfaches oder doppeltes Anführungszeichen für Text
+
+::: {.callout-caution icon=false title="Beispiele"}
+```{r}
+"Hello"
+'Hallo'
+```
+:::
+
+Ohne Anführungszeichen für Number
+
+::: {.callout-caution icon=false title="Beispiele"}
+```{r}
+123
+```
+::: 
+
+Einfache Berechnungen
+
+::: {.callout-caution icon=false title="Beispiele"}
+```{r}
+10/2
+3^2
+```
+:::
+
+::: {.callout-important collapse="true" title="ACHTUNG"}
+```{r, error=TRUE}
+'a' + 2
+paste('a', 2)
+```
+
+*`paste()` ist eine [*R Funktion*](advanced-r.qmd#Funktion). Um über eine R Funktion zu lernen, verwenden wir den `?` Befehl, zum Beispiel:*
+
+```{r}
+?paste()
+```
+:::
+
+# Variable
+
+Variablen sind Container zum Speichern von Datenwerten.
+
+Um einer Variablen einen Wert zuzuweisen, benutzen wir `<-`
+
+::: {.callout-caution icon=false title="Beispiele"}
+```{r}
+name <- "DigiKomp"
+group <- "WS_02"
+```
+:::
+
+Um eine Variable auszugeben (oder zu drucken), schreibt man den Namen der Variablen
+
+::: {.callout-caution icon=false title="Beispiele"}
+```{r, error=TRUE}
+name
+age
+```
+:::
+
+oder verwendet die Funktion `print()`
+
+::: {.callout-caution icon=false title="Beispiele"}
+```{r, error=TRUE}
+print(name)
+print(age)
+```
+:::
+
+::: {.callout-tip collapse="true"}
+
+Manchmal müssen wir print() unbedingt verwenden, zum Beispiel, wenn der Ausgabe-Befehl innerhalb von geschweiften Klammern `{}` liegt
+
+```{r}
+for (i in 1:10) {
+    i # ohne print() keine Ausgabe
+}
+```
+
+Wenn *i* jedoch außerhalb der Klammern `{}` liegt, funktioniert es auch ohne `print()`:
+
+```{r}
+i
+```
+
+Warum hat `i` einen Wert von 10?
+:::
+
+## Einige Regeln für Variablennamen
+
+-   Muss mit einem Buchstaben beginnen
+-   Wenn sie mit einem Punkt "." beginnen, darf darauf keine Ziffer folgen (z. B. `.2var` nicht erlaubt)
+-   Dürfen nicht mit einem Unterstrich `_` oder Ziffer beginnen
+-   Bestimmte vordefinierte Wörter dürfen nicht verwendet werden, z. B. TRUE, FALSE, NULL, IF, ...
+
+**ACHTUNG: Variablennamen sind Groß- und Kleinschreibung beachtend, d. h. `myVar` ist unterschiedlich von `MyVar`**
+
+::: {.callout-caution icon=false title="Beispiele"}
+```{r}
+myVar <- "DigiKomp" # <1>
+my_var <- "DigiKomp"
+myvar <- "digikomp"
+myvar2 <- "digikomp2"
+paste(myVar, my_var, myvar, myvar2, sep = ",") # <2>
+```
+
+1.  Assign einen Wert zu die Variable `myVar`
+2.  Drucken allen Variablen aus
+:::
+
+::: {.callout-important title="Fragen"}
+1. Was bedeutet `sep = ","` in `paste(myVar, my_var, myvar, myvar2, sep = ",")`
+:::
+
+::: {.callout-caution icon=false title="Beispiele für ungültig Variablennamen"}
+
+```{r, error=TRUE}
+2myvar <- "start with digit"
+_myVar <- "start with underscore"
+my-var <- "dash - not allowed"
+my var <- "space not allowed"
+my_v@r <- "special character"
+TRUE <- "not true"
+```
+:::
+
+## Berechnung mit Variablen
+
+```{r}
+num1 <- 5
+num2 <- 10
+text1 <- "digi"
+text2 <- "komp"
+```
+
+::: {.callout-caution icon="false" title="Beispiele"}
+```{r, error=TRUE}
+num1 + num2
+sum <- num1 + num2
+print(sum)
+paste(text1, text2)
+paste(text1, text2, sep = "")
+paste0(text1, text2)
+num1 + text1
+paste(num1, text1)
+```
+:::

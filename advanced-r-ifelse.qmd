@@ -1,0 +1,49 @@
+---
+title: "Fortgeschrittenes R - Bedingungen"
+---
+
+In R sind Bedingungen logische Ausdrücke, die verwendet werden, um bestimmte Aktionen auszuführen, je nachdem, ob eine Bedingung wahr (TRUE) oder falsch (FALSE) ist.
+
+Bedingungen werden mit dem `if`-Befehl in R verwendet, gefolgt von möglichen weiteren Ausdrücken wie `else`, `else if`, `ifelse` usw.
+
+```
+if (eine Bedingung wahr ist) {
+    dann tun etwas
+} else {
+    tun etwas anderes
+}
+```
+
+::: {.callout-caution icon=false title="Beispiele"}
+```{r, error=TRUE}
+a <- 'digikomp'
+if (grepl("digi", a)) {
+    print("Gefunden!")
+} else {
+    print("Nicht gefunden!")
+}
+
+a <- 'DigiKomp'
+if (grepl("digi", a)) {
+    print("Kleinbuchstaben")
+} else if (grepl("Digi", a)) {
+    print("Großbuchstaben")
+} else {
+    print("Nicht gefunden!")
+}
+
+n1 <- 5
+n2 <- 9
+if (n1 %% 2 == 0 & n1 < n2) {
+    print(paste(n1, "ist gerade und kleiner als", n2))
+} else {
+    print(paste(n1, "ist entweder ungerade oder nicht kleiner als", n2))
+}
+n3 <- 6
+if (n3 %% 2 == 0 & n3 < n2) {
+    print(paste(n3, "ist gerade und kleiner als", n2))
+} else {
+    print(paste(n3, "ist entweder nicht gerade oder nicht kleiner als", n2))
+}
+```
+:::

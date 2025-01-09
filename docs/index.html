@@ -114,8 +114,8 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="./r-summary.qmd" class="sidebar-item-text sidebar-link">
- <span class="menu-text">R</span></a>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Grundlagen</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -123,22 +123,73 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./basic-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Abc</span></a>
+  <a href="./basic-r-syntax.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Syntax &amp; Variablen</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./advanced-r.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Advanced R</span></a>
+  <a href="./basic-r-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Datentypen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./basic-r-structures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Datenstrukturen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./basic-r-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Datei importieren und exportieren</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./basic-r-packages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Paket installieren und laden</span></a>
   </div>
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fortgeschritten</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./advanced-r-ifelse.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bedingungen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./advanced-r-loop.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Schleifen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./advanced-r-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Funktionen</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Datenmanipulation</span></span>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./about.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">About</span></a>
+ <span class="menu-text">More</span></a>
   </div>
 </li>
     </ul>
@@ -151,8 +202,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#basic-r" id="toc-basic-r" class="nav-link active" data-scroll-target="#basic-r">Basic R</a></li>
+  <li><a href="#grundlagen" id="toc-grundlagen" class="nav-link active" data-scroll-target="#grundlagen">Grundlagen</a></li>
+  <li><a href="#fortgeschritten" id="toc-fortgeschritten" class="nav-link" data-scroll-target="#fortgeschritten">Fortgeschritten</a></li>
   <li><a href="#datenmanipulation" id="toc-datenmanipulation" class="nav-link" data-scroll-target="#datenmanipulation">Datenmanipulation</a></li>
+  <li><a href="#r-grafiken-diagramme-erstellen" id="toc-r-grafiken-diagramme-erstellen" class="nav-link" data-scroll-target="#r-grafiken-diagramme-erstellen">R-Grafiken – Diagramme erstellen</a></li>
+  <li><a href="#kontakt" id="toc-kontakt" class="nav-link" data-scroll-target="#kontakt">Kontakt</a></li>
   </ul>
 </nav>
     </div>
@@ -184,12 +238,36 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Willkommen in den R-Kurs in Rahmen des Seminars “Digitale Kompetenzen” für Bachelorstudiengang Biowissenschaftler</p>
-<section id="basic-r" class="level1">
-<h1><a href="./basic-r.html">Basic R</a></h1>
+<p>Willkommen in den R-Kurs in Rahmen des Seminars “Digitale Kompetenzen” für Bachelorstudiengang Biowissenschaften.</p>
+<section id="grundlagen" class="level1">
+<h1>Grundlagen</h1>
+<ol type="1">
+<li><a href="./basic-r-syntax.html">Syntax und Variablen</a></li>
+<li><a href="./basic-r-types.html">Datentypen</a></li>
+<li><a href="./basic-r-structures.html">Datenstrukturen</a></li>
+<li><a href="./basic-r-files.html">Datei importieren und exportieren</a></li>
+<li><a href="./basic-r-packages.html">Paket installieren und laden</a></li>
+</ol>
+</section>
+<section id="fortgeschritten" class="level1">
+<h1>Fortgeschritten</h1>
+<ol type="1">
+<li><a href="./advanced-r-ifelse.html">Bedingungen</a></li>
+<li><a href="./advanced-r-loop.html">Schleifen</a></li>
+<li><a href="./advanced-r-functions.html">Funktionen</a></li>
+</ol>
 </section>
 <section id="datenmanipulation" class="level1">
 <h1>Datenmanipulation</h1>
+<p><a href="./data_manipulation.html">Datenmanipulation</a> mit dem <a href="https://dplyr.tidyverse.org">dplyr Paket</a></p>
+</section>
+<section id="r-grafiken-diagramme-erstellen" class="level1">
+<h1>R-Grafiken – Diagramme erstellen</h1>
+<p>Demnächst verfügbar! :-)</p>
+</section>
+<section id="kontakt" class="level1">
+<h1>Kontakt</h1>
+<p>Für Rückfragen oder Anliegen bitte E-Mail an <a href="mailto:tran@bio.uni-frankfurt.de">tran@bio.uni-frankfurt.de</a>.</p>
 
 
 </section>

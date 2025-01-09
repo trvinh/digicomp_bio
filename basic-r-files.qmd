@@ -1,0 +1,23 @@
+---
+title: "Grundlagen von R - Datei importieren und exportieren"
+---
+
+::: {.callout-caution title="Hinweis"}
+[Best Pratices für die Vorbereitung von Dateien für den Import in R](https://www.sthda.com/english/wiki/best-practices-in-preparing-data-files-for-importing-into-r). Achte bitte auf den zweiten Punkt bezüglich der Namenskonvention!
+:::
+
+**Datei in eine Variable einlesen**
+```{r, error=TRUE}
+my_data <- read.csv(file = "data.csv", sep = ";", header = TRUE, stringsAsFactors = FALSE)
+str(my_data)
+```
+
+**Eine Variable in eine Datei schreiben**
+```{r, error=TRUE}
+my_data <- data.frame(
+    name = c("John", "Maria", "Lucas"),
+    age = c(20, 21, 21),
+    group = c("G1", "G2", "G1")
+)
+write.csv(my_data, file = "my_output_file.csv", row.names = FALSE)
+```

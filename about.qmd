@@ -1,9 +1,7 @@
 ---
-title: "About"
+title: "More"
 ---
 
-About this site
+Herzlichen Glückwunsch! Du hast *fast alle* Grundlagen von R gelernt ^_^
 
-```{r}
-1 + 1
-```
+Dieses Tutorial basiert größtenteils auf [www.w3schools.com/r](https://www.w3schools.com/r/default.asp). Wenn Du möchtest (und Zeit hast), kannst Du versuchen, deren [Übungen](https://www.w3schools.com/r/r_exercises.asp) oder [Quiz](https://www.w3schools.com/r/r_quiz.asp) zu lösen :)

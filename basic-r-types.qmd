@@ -1,0 +1,223 @@
+---
+title: "Grundlagen von R - Datentypen"
+---
+
+Variablen können unterschiedlichen Datentypen speichern. Und verschiedene Typen können unterschiedlichen Aufgaben erfüllen.
+
+Um den Typ einer Variable zu ermitteln, benutzen wir die Funktion `class(var)`.
+
+# 1. Zahlen
+
+Es gibt drei Arten von Zahlentypen:
+
+-   integer (ganzzahlig, z.B.: 3, 10, 999,...)
+-   numeric (numerisch, z.B.: 3.1415, aber auch 5, 10,...)
+-   [complex](https://byjus.com/maths/complex-numbers/#:~:text=Complex%20Numbers%20in%20Maths,an%20imaginary%20number%20) (komplex, z.B.: 5i, 3+5i,...)
+
+::: {.callout-caution icon="false" title="Beispiele"}
+```{r, error=TRUE}
+x <- 10
+class(x)
+y <- 10L
+class(y)
+z <- 3+1i
+class(z)
+```
+:::
+
+Um von einem Typ zum anderen zu konvertieren, benutzen wir:
+
+-   `as.numeric()`
+-   `as.integer()`
+-   `as.complex()`
+
+::: {.callout-caution icon="false" title="Beispiele"}
+```{r, error=TRUE}
+x <- 10
+str(x) # <1>
+x <- as.integer(x) # <2>
+str(x)
+```
+
+1.  Im Standardfall hat *10* den numerischen Datentyp
+2.  Mit `as.integer(x)` konviertieren wir den Wert 10 von x in einen Integer
+:::
+
+::: callout-tip
+**Der Befehl `as.<Datentype>` funktioniert auch für andere Datentypen, nicht für für Zahlen**
+:::
+
+### Mathematische Funktionen
+
+Mathematische Funktionen können auf Zahlen angewendet werden, zum Beispiel:
+
+-   Grundrechenarten `+` (Plus), `-` (Minus), `*` (Multiplikation), `/` (Division), `^` (Exponent), `%%` (Modulus - Rest bei der Devision)
+-   `max()` & `min()`
+-   `sqrt()` (Quadratwurzel), `abs()` (Absolut positiver Wert), `round()` (Runden), `ceiling()` (Aufrunden), `floor()` (Abrunden)
+
+::: {.callout-caution icon="false" title="Beispiele"}
+```{r, error=TRUE}
+x <- 1.4
+x
+(x * 10) %% 3
+round(x)
+ceiling(x)
+```
+:::
+
+# 2. Wörter oder Zeichenketten (String)
+
+Ein Buchstabe, ein Wort oder ein vollständiger Text gehört zum Datentyp *character*.
+
+::: {.callout-caution icon="false" title="Beispiele"}
+```{r, error=TRUE}
+t <- "DigiKomp"
+t0 <- "Seminar"
+str(t)
+```
+:::
+
+::: {.callout-tip collapse="true"}
+**Mehrzeilige Strings**
+
+```{r, error=TRUE}
+mt <- "Seminar
+DigiKomp
+für
+BSc. Bio"
+print(mt) # <1>
+cat(mt) # <2>
+```
+
+1.  `\n` ist ein Newline Zeichen
+2.  Was ist die Unterschied zwischen print() und cat() ?
+:::
+
+Einige Funktionen für *character* Datentyp:
+
+### Manipulation von Strings
+
+::: {.callout-caution icon="false" title="Beispiele"}
+```{r, error=TRUE}
+# Anzahl der Zeichen
+nchar(t)
+
+# 2 Strings kombinieren
+paste(t0, t)
+paste0(t0, t)
+
+# Extrahiert einen Teilstring
+substr(t, 1, 4)
+
+# Teilt einen String anhand eines Trennzeichens in Teile
+strsplit("Digitale Kompetenzen", split = " ")
+```
+:::
+
+### Suchen und Ersetzen
+
+::: {.callout-caution icon="false" title="Beispiele"}
+```{r, error=TRUE}
+# Suchen
+grepl('Digi', t)
+grep('Digi', t)
+grepl('digi', t)
+
+# Ersetzen
+sub("i", "1", t)
+gsub("i", "1", t)
+```
+:::
+
+::: {.callout-important title="Fragen"}
+1.  Was ist die Unterschied zwischen `grepl()` und `grep()`, `sub()` und `gsub()`?
+
+2.  Wie kann man die Funktion `grepl('digi', t)` ändern, damit sie die Groß-/Kleinschreibung betrachten kann?
+:::
+
+# 3. Logische Wert
+
+In R ist eine Variable vom Datentyp logical, wenn sie den Wert TRUE (wahr) oder FALSE (falsch) enthält.
+
+::: {.callout-caution icon="false" title="Beispiele"}
+```{r, error=TRUE}
+x <- 5
+y <- 7
+# Vergleiche x mit y
+x == y 
+x < y
+c <- x < y
+str(c)
+```
+:::
+
+::: {.callout-tip collapse="true"}
+```{r, error=TRUE}
+x = y # <1>
+x == 5 # <2>
+```
+
+1.  Ein einzelnes `=` wird nicht zum Vergleich verwendet
+2.  Warum ist `x == 5` hier falsch?
+:::
+
+### Vergleichsoperationen in R
+
+-   Gleich: `==`
+-   Ungleich: `!=`
+-   Größer als: `>`
+-   Kleiner als: `<`
+-   Größer oder gleich: `>=`
+-   Kleiner oder gleich: `<=`
+
+::: {.callout-tip collapse="true"}
+Überprüfe, ob eine Variable eine gerade oder ungerade Zahl ist
+
+```{r, error=TRUE}
+x <- 101
+if (x %% 2 == 0) { # <1>
+    print(paste(x, "ist eine gerade Zahl"))
+} else { # <2>
+    print(paste(x, "ist eine ungerade Zahl"))
+}
+```
+
+1.  Prüfe, ob x durch 2 teilbar ist. Wenn TRUE, führe die Befehle im *Codeblock* aus. Der Codeblock wird durch `{` und `}` definiert.
+2.  Hier ist der Codeblock für den Fall, dass x nicht durch 2 teilbar ist.
+:::
+
+### Logische Operatoren in R
+
+-   UND: `&` oder `&&`
+-   ODER: `|` oder `||`
+-   NICHT: `!`
+
+::: {.callout-caution icon="false" title="Beispiele"}
+```{r, error=TRUE}
+x <- 5
+y <- 7
+x < y & y < 10
+!(y > x)
+x <- c(TRUE, FALSE, TRUE, FALSE) 
+y <- c(FALSE, TRUE, TRUE, FALSE)
+x & y
+x && y
+TRUE && FALSE
+```
+
+*Actung: `&&` akzeptiert 2 logische Ausdrücke als Eingabe, nicht jedoch 2 Vektoren*
+:::
+
+# 4. Datum
+
+::: {.callout-caution icon="false" title="Beispiele"}
+```{r, error=TRUE}
+# aktulles Datum
+heute <- Sys.Date()
+str(heute)
+# aktulles Jahr
+format(heute, "%Y")
+# Datum in "%d/%m/%y" umformatiert
+format(heute, "%d/%m/%y")
+```
+:::

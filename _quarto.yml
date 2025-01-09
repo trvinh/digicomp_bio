@@ -10,13 +10,29 @@ website:
     contents:
       - text: "Introduction"
         href: index.qmd
-      - section: "R"
-        href: r-summary.qmd
+      - section: "Grundlagen"
         contents:
-          - text: "Abc"
-            href: basic-r.qmd
-          - advanced-r.qmd
-      - text: "About"
+          - text: "Syntax & Variablen"
+            href: basic-r-syntax.qmd
+          - text: "Datentypen"
+            href: basic-r-types.qmd
+          - text: "Datenstrukturen"
+            href: basic-r-structures.qmd
+          - text: "Datei importieren und exportieren"
+            href: basic-r-files.qmd
+          - text: "Paket installieren und laden"
+            href: basic-r-packages.qmd
+      - section: "Fortgeschritten"
+        contents:
+          - text: "Bedingungen"
+            href: advanced-r-ifelse.qmd
+          - text: "Schleifen"
+            href: advanced-r-loop.qmd
+          - text: "Funktionen"
+            href: advanced-r-functions.qmd
+      - section: "Datenmanipulation"
+        href: "data_manipulation.qmd"
+      - text: "More"
         href: about.qmd
 
 format:

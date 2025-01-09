@@ -4,8 +4,28 @@ author: "Vinh Tran"
 ---
 
 Willkommen in den R-Kurs in Rahmen des Seminars "Digitale Kompetenzen" 
-für Bachelorstudiengang Biowissenschaftler
+für Bachelorstudiengang Biowissenschaften.
 
-# [Basic R](basic-r.qmd)
+# Grundlagen
+1. [Syntax und Variablen](basic-r-syntax.qmd)
+2. [Datentypen](basic-r-types.qmd)
+3. [Datenstrukturen](basic-r-structures.qmd)
+4. [Datei importieren und exportieren](basic-r-files.qmd)
+4. [Paket installieren und laden](basic-r-packages.qmd)
+
+# Fortgeschritten
+1. [Bedingungen](advanced-r-ifelse.qmd)
+2. [Schleifen](advanced-r-loop.qmd)
+3. [Funktionen](advanced-r-functions.qmd)
 
 # Datenmanipulation
+
+[Datenmanipulation](data_manipulation.qmd) mit dem [dplyr Paket](https://dplyr.tidyverse.org)
+
+# R-Grafiken – Diagramme erstellen
+
+Demnächst verfügbar! :-)
+
+# Kontakt
+
+Für Rückfragen oder Anliegen bitte E-Mail an [tran@bio.uni-frankfurt.de](mailto:tran@bio.uni-frankfurt.de). 

@@ -1,0 +1,51 @@
+---
+title: "Fortgeschrittenes R - Funktionen"
+---
+
+Eine Funktion ist ein Code-Block, der nur ausgeführt wird, wenn er aufgerufen wird. Daten, auch als Parameter bezeichnet, können einer Funktion übergeben werden. Als Ergebnis kann eine Funktion Daten zurückgeben.
+
+Um eine Funktion zu erstellen, verwenden wir das Schlusselwort `function()`.
+
+::: {.callout-caution icon=false title="Beispiele"}
+Eine Funktion, die die Summe von 2 Zahlen berechnet
+```{r, error=TRUE}
+sum_two_var <- function (num1, num2) {
+    sum_output = num1 + num2
+    return(sum_output)
+}
+# Die Funktion verwenden
+a <- 3
+b <- 4.5
+sum_two_var(a, b)
+```
+:::
+
+::: {.callout-tip collapse="true"}
+Kurzere Version von oberer Funktion
+```{r, error=TRUE}
+sum_two_var_2 <- function (num1, num2) {
+    return(num1 + num2)
+}
+sum_two_var_2(a, b)
+```
+:::
+
+::: {.callout-caution icon=false title="Beispiele"}
+Eine Funktion, die den Mittelwert einer Liste von Zahlen berechnet
+```{r, error=TRUE}
+calc_mean <- function (my_list) {
+    # zuerst müssen wir die Summe berechnen
+    sum = 0
+    for (i in my_list) {
+        sum = sum + i
+    }
+    # dann berechnen wir den Mittelwert
+    mean = sum / length(my_list)
+    return(mean)
+}
+# Die Funktion verwenden
+l <- c(1:5)
+print(l)
+calc_mean(l)
+```
+:::

@@ -1,0 +1,78 @@
+---
+title: "Fortgeschrittenes R - Schleifen"
+---
+
+Schleifen können einen Codeblock ausführen, solange eine bestimmte Bedingung erfüllt ist.
+
+# FOR Schleife
+
+Eine for-Schleife wird verwendet, um über eine Sequenz (Vektor/Liste) zu iterieren.
+
+Hier sind einige Beispiele:
+
+::: {.callout-caution icon=false title="Beispiele"}
+Für jedes Element aus dem Vektor, multipliziere es mit 3
+```{r, error=TRUE}
+vec <- c(1:5)
+print(vec)
+for (element in vec) {
+    print(element * 3) ### ACHTUNG: ohne Funktion print() wird nichts ausgegeben
+}
+```
+:::
+
+::: {.callout-caution icon=false title="Beispiele"}
+Gib nur ungerade Zahlen von einem Vektor zurück
+```{r, error=TRUE}
+vec <- c(1:5)
+for (i in vec) {
+    if (i %% 2 != 0) {
+        print(i)
+    }
+}
+```
+:::
+
+::: {.callout-caution icon=false title="Beispiele"}
+Gib nur ungerade Zahlen von einem Vektor zurück. Stoppe die Schleife, wenn die Zahl größer als 3
+```{r, error=TRUE}
+vec <- c(1:5)
+for (i in vec) {
+    if (i > 3) {
+        break
+    }
+    if (i %% 2 != 0) {
+        print(i)
+    }
+}
+```
+:::
+
+::: {.callout-caution icon=false title="Beispiele"}
+Gib nur ungerade Zahlen von einem Vektor zurück, außer der Zahl 3
+```{r, error=TRUE}
+vec <- c(1:5)
+for (i in vec) {
+    if (i == 3) {
+        next
+    }
+    if (i %% 2 != 0) {
+        print(i)
+    }
+}
+```
+:::
+
+# WHILE Schleife
+
+Eine while-Schleife läuft, solange ihre Bedingung noch TRUE ist.
+
+::: {.callout-caution icon=false title="Beispiele"}
+```{r, error=TRUE}
+i <- 1
+while (i < 5) {
+    print(i)
+    i = i + 1 ### ACHTUNG: ohne diese Zeile, die Schleife wird für immer fortgesetzt!!!
+}
+```
+:::
