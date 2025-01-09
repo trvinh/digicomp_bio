@@ -27,7 +27,7 @@ vec <- c(4, 2, 1, 3, 5)
 
 -   Element hinzufügen
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Element hinzufügen"}
 ```{r, error=TRUE}
 vec <- c(vec, 7)
 print(vec)
@@ -36,7 +36,7 @@ print(vec)
 
 -   Element entfernen
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Element entfernen"}
 ```{r, error=TRUE}
 vec <- vec[-6]
 print(vec)
@@ -45,7 +45,7 @@ print(vec)
 
 -   Ein Element ändern
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Element ändern"}
 ```{r, error=TRUE}
 vec[4] <- 6 # <1>
 print(vec)
@@ -86,7 +86,7 @@ grepl(6, vec)
 
 -   Gibt die Länge des Vektors an
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Vektorlänge"}
 ```{r, error=TRUE}
 length(vec)
 ```
@@ -94,7 +94,7 @@ length(vec)
 
 -   Sortiert die Elemente
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Vektor sortieren"}
 ```{r, error=TRUE}
 sort(vec)
 ```
@@ -102,7 +102,7 @@ sort(vec)
 
 -   Kehrt die Reihenfolge der Elemente im Vektor um
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Reihenfolge umkehren"}
 ```{r, error=TRUE}
 rev(vec)
 ```
@@ -110,7 +110,7 @@ rev(vec)
 
 -   Verbinde 2 Vektoren
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Vektoren verbinden"}
 ```{r, error=TRUE}
 vec2 <- c(21, 20, 99)
 combinedVec <- c(vec, vec2)
@@ -190,7 +190,7 @@ my_list[[1]][2] # <3>
 
 -   Element hinzufügen
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Element hinzufügen"}
 ```{r, error=TRUE}
 my_list <- append(my_list, "new_element")
 str(my_list)
@@ -199,7 +199,7 @@ str(my_list)
 
 -   Element entfernen
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Element entfernen"}
 ```{r, error=TRUE}
 my_list <- my_list[-1]
 str(my_list)
@@ -226,7 +226,7 @@ Erkennt Ihr den Unterschied? :)
 
 -   Gibt die Länge der Liste an
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Listelänge"}
 ```{r, error=TRUE}
 length(my_list)
 ```
@@ -234,7 +234,7 @@ length(my_list)
 
 -   Verbinde 2 Listen
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Listen verbinden"}
 ```{r, error=TRUE}
 my_list_2 <- list("digi", "komp")
 my_combined_list <- c(my_list, my_list_2)
@@ -281,7 +281,7 @@ summary(df)
 
 -   Zugriff auf Spalten
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Zugriff auf Spalten"}
 ```{r, error=TRUE}
 df[2]
 df[["age"]]
@@ -291,7 +291,7 @@ df$age
 
 -   Die Werte einer Spalte abrufen und als ein Vektor zurückgeben
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Zugriff auf Spalten"}
 ```{r, error=TRUE}
 df[,2]
 ```
@@ -299,7 +299,7 @@ df[,2]
 
 -   Zugriff auf Zeilen
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Zugriff auf Zeilen"}
 ```{r, error=TRUE}
 df[2,]
 ```
@@ -307,7 +307,7 @@ df[2,]
 
 -   Spalte hinzufügen
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Spalte hinzufügen"}
 ```{r, error=TRUE}
 df$score <- c(3, 1.5, 2)
 print(df)
@@ -319,7 +319,7 @@ print(new_col_df)
 
 -   Zeile hinzufügen
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Zeile hinzufügen"}
 ```{r, error=TRUE}
 new_row_df <- rbind(df, c("Julia", 22, "G2", 1)) ### F: ?rbind
 print(new_row_df)
@@ -328,7 +328,7 @@ print(new_row_df)
 
 -   Spalte oder Zeile entfernen
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Spalte/Zeile entfernen"}
 ```{r, error=TRUE}
 str(df)
 df[, -c(4)] # <1>
@@ -343,7 +343,7 @@ subset(df, select = c("name", "age", "group")) # <3>
 
 -   Anzahl der Spalten/Zeilen
 
-::: {.callout-caution icon="false" title="Beispiele"}
+::: {.callout-caution icon="false" title="Anzahl der Spalten/Zeilen"}
 ```{r, error=TRUE}
 dim(df) # <1>
 ncol(df) # <2> 
