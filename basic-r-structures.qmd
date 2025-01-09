@@ -8,7 +8,7 @@ Ein Vektor ist eine Liste von Elementen **des gleichen Typs**.
 
 Um die Liste der Elemente zu einem Vektor zu kombinieren, verwenden wir die Funktion `c()`.
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 str_vec <- c("digi", "komp", "bio")
 print(str_vec)
@@ -25,50 +25,52 @@ str(num_vec)
 vec <- c(4, 2, 1, 3, 5)
 ```
 
-- Element hinzufügen
+-   Element hinzufügen
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 vec <- c(vec, 7)
 print(vec)
 ```
 :::
 
-- Element entfernen
+-   Element entfernen
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 vec <- vec[-6]
 print(vec)
 ```
 :::
 
-- Ein Element ändern
+-   Ein Element ändern
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 vec[4] <- 6 # <1>
 print(vec)
 ```
-1. Ersetzt das 4. Element von 4 auf 6
+
+1.  Ersetzt das 4. Element von 4 auf 6
 :::
 
-- Zugriff auf die Elemente des Vektors
+-   Zugriff auf die Elemente des Vektors
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 vec[1] # <1>
 vec[c(1,3)] # <2>
 vec[c(-3)] # <3>
 ```
-1. Das erste Element
-2. Das erste und das dritte Elemente
-3. Das drittletzte Element
+
+1.  Das erste Element
+2.  Das erste und das dritte Elemente
+3.  Das drittletzte Element
 :::
 
-- Überprüfe, ob ein Element exsitiert
+-   Überprüfe, ob ein Element exsitiert
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 6 %in% vec
 ```
@@ -76,38 +78,39 @@ vec[c(-3)] # <3>
 
 ::: {.callout-tip collapse="true"}
 Wie ist das Ergebnis, wenn wir hier die Funktion grepl() oder grep() benutzen?
+
 ```{r, error=TRUE}
 grepl(6, vec)
 ```
 :::
 
-- Gibt die Länge des Vektors an
+-   Gibt die Länge des Vektors an
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 length(vec)
 ```
 :::
 
-- Sortiert die Elemente
+-   Sortiert die Elemente
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 sort(vec)
 ```
 :::
 
-- Kehrt die Reihenfolge der Elemente im Vektor um
+-   Kehrt die Reihenfolge der Elemente im Vektor um
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 rev(vec)
 ```
 :::
 
-- Verbinde 2 Vektoren
+-   Verbinde 2 Vektoren
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 vec2 <- c(21, 20, 99)
 combinedVec <- c(vec, vec2)
@@ -127,9 +130,9 @@ str(c(vec, vec3))
 ```
 :::
 
-- Für einen numerischen Vektor können wir mathematische Funktionen verwenden
+-   Für einen numerischen Vektor können wir mathematische Funktionen verwenden
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 print(vec)
 max(vec)
@@ -146,7 +149,7 @@ Ein Liste in R kann **verschiedene Datentypen** enthalten. Eine Liste ist eine g
 
 Um die Liste zu erstellen, verwenden wir die Funktion `list()`.
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 # Liste 1 hat 2 Elemente, jedes ist ein Vektor mit einer Länge von 1
 list1 <- list("digi", "komp")
@@ -171,40 +174,41 @@ print(list3)
 my_list <- list3
 ```
 
-- Zugriff auf die Elemente
+-   Zugriff auf die Elemente
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 my_list[1]  # <1>
 my_list[[1]] # <2>
 my_list[[1]][2] # <3>
 ```
-1. Das erste Element, Ausgabe ist eine Liste.
-2. Das erste Element, Ausgabe ist der Vektor dieses Elements.
-3. Das zweite Element des ersten Vektors in der Liste.
+
+1.  Das erste Element, Ausgabe ist eine Liste.
+2.  Das erste Element, Ausgabe ist der Vektor dieses Elements.
+3.  Das zweite Element des ersten Vektors in der Liste.
 :::
 
-- Element hinzufügen
+-   Element hinzufügen
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 my_list <- append(my_list, "new_element")
 str(my_list)
 ```
 :::
 
-- Element entfernen
+-   Element entfernen
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 my_list <- my_list[-1]
 str(my_list)
 ```
 :::
 
-- Überprüfe, ob ein Element exsitiert
+-   Überprüfe, ob ein Element exsitiert
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 "new_element" %in% my_list
 2 %in% my_list
@@ -213,23 +217,24 @@ str(my_list)
 
 ::: {.callout-tip collapse="true"}
 Erkennt Ihr den Unterschied? :)
+
 ```{r, error=TRUE}
 2 %in% my_list[[1]]
 2 %in% my_list[1]
 ```
 :::
 
-- Gibt die Länge der Liste an
+-   Gibt die Länge der Liste an
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 length(my_list)
 ```
 :::
 
-- Verbinde 2 Listen
+-   Verbinde 2 Listen
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 my_list_2 <- list("digi", "komp")
 my_combined_list <- c(my_list, my_list_2)
@@ -237,21 +242,21 @@ print(my_combined_list)
 ```
 :::
 
-- Eine Liste in einem Vektor umwandeln
+-   Eine Liste in einem Vektor umwandeln
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 unlist(my_combined_list)
 ```
 :::
-    
+
 # Dataframes (Datenrahmen)
 
 Dataframes sind Daten, die in Tabellenform dargestellt werden. Dataframes können **verschiedene Datentypen** enthalten, jedoch sollte **jede Spalte denselben Datentyp** haben.
 
 Um einen Dataframe zu erstellen, verwenden wir die Funktion `data.frame()`.
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 df <- data.frame(
     name = c("John", "Maria", "Lucas"),
@@ -266,6 +271,7 @@ str(df)
 
 ::: {.callout-tip collapse="true"}
 Die Funktion `summary()` gibt schnell eine Zusamenfassung der Daten aus dem Dataframe
+
 ```{r, error=TRUE}
 summary(df)
 ```
@@ -273,9 +279,9 @@ summary(df)
 
 ### Funktionen für Dataframes
 
-- Zugriff auf Spalten
+-   Zugriff auf Spalten
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 df[2]
 df[["age"]]
@@ -283,25 +289,25 @@ df$age
 ```
 :::
 
-- Die Werte einer Spalte abrufen und als ein Vektor zurückgeben
+-   Die Werte einer Spalte abrufen und als ein Vektor zurückgeben
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 df[,2]
 ```
 :::
 
-- Zugriff auf Zeilen
+-   Zugriff auf Zeilen
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 df[2,]
 ```
 :::
 
-- Spalte hinzufügen
+-   Spalte hinzufügen
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 df$score <- c(3, 1.5, 2)
 print(df)
@@ -311,42 +317,44 @@ print(new_col_df)
 ```
 :::
 
-- Zeile hinzufügen
+-   Zeile hinzufügen
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 new_row_df <- rbind(df, c("Julia", 22, "G2", 1)) ### F: ?rbind
 print(new_row_df)
 ```
 :::
 
-- Spalte oder Zeile entfernen
+-   Spalte oder Zeile entfernen
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 str(df)
 df[, -c(4)] # <1>
 df[-c(1),] # <2>
 subset(df, select = c("name", "age", "group")) # <3> 
 ```
-1. Die vierte Spalte entfernen
-2. Die erste Zeile entfernen
-3. Die Spalte score entfernen, wenn nur die 3 Spalten name, age und group ausgewählt werden
+
+1.  Die vierte Spalte entfernen
+2.  Die erste Zeile entfernen
+3.  Die Spalte score entfernen, wenn nur die 3 Spalten name, age und group ausgewählt werden
 :::
 
-- Anzahl der Spalten/Zeilen
+-   Anzahl der Spalten/Zeilen
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 dim(df) # <1>
 ncol(df) # <2> 
 nrow(df) # <3>
 length(df) # <4> 
 ```
-1. Anzahl der Zeilen x Spalten
-2. Anzahl der Spalten
-3. Anzahl der Zeilen
-4. Ähnlich wie ncol(df)
+
+1.  Anzahl der Zeilen x Spalten
+2.  Anzahl der Spalten
+3.  Anzahl der Zeilen
+4.  Ähnlich wie ncol(df)
 :::
 
 # Matrizen
@@ -355,7 +363,7 @@ Matrix ist eine 2-dimensionale Datensammlung mit Spalten und Zeilen. Im Gegensat
 
 Um eine Matrix zu erstellen, verwenden wir die Funktion `matrix()` und geben wir die Anzahl der Zeilen (nrow) und Spalten (ncol) an.
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 my_matrix <- matrix(c(11,21,12,22,13,23), nrow = 2, ncol = 3)
 print(my_matrix)
@@ -366,7 +374,7 @@ print(my_matrix)
 
 Im gegensatz zu Matrizen können Arrays mehr als 2 Dimensionen haben.
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 # Erstelle ein Array mit 4 Dimensionen, jede Dimension ist eine Matrix mit 2 Zeilen, 3 Spalten
 my_array <- array(1:24, dim = c(2,3,4)) 
@@ -382,9 +390,9 @@ print(my_array[1,3,2])
 
 # Faktoren
 
-Faktoren werden verwendet, um Daten zu kategorisieren. 
+Faktoren werden verwendet, um Daten zu kategorisieren.
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 str(df)
 df$group <- factor(df$group)
@@ -394,7 +402,7 @@ str(df)
 
 Um mit Kategorischen Daten (Faktoren) zu arbeiten, verwendet man die Funktionsfamilie `levels()`.
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 # Wie viele Gruppen gibt es im Dataframe df?
 nlevels(df$group)
@@ -402,4 +410,3 @@ nlevels(df$group)
 levels(df$group)
 ```
 :::
-

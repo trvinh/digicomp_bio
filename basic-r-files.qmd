@@ -7,12 +7,14 @@ title: "Grundlagen von R - Datei importieren und exportieren"
 :::
 
 **Datei in eine Variable einlesen**
+
 ```{r, error=TRUE}
 my_data <- read.csv(file = "data.csv", sep = ";", header = TRUE, stringsAsFactors = FALSE)
 str(my_data)
 ```
 
 **Eine Variable in eine Datei schreiben**
+
 ```{r, error=TRUE}
 my_data <- data.frame(
     name = c("John", "Maria", "Lucas"),

@@ -6,7 +6,7 @@ title: "Grundlagen von R - Syntax & Variablen"
 
 Einfaches oder doppeltes Anführungszeichen für Text
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r}
 "Hello"
 'Hallo'
@@ -15,15 +15,15 @@ Einfaches oder doppeltes Anführungszeichen für Text
 
 Ohne Anführungszeichen für Number
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r}
 123
 ```
-::: 
+:::
 
 Einfache Berechnungen
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r}
 10/2
 3^2
@@ -36,7 +36,7 @@ Einfache Berechnungen
 paste('a', 2)
 ```
 
-*`paste()` ist eine [*R Funktion*](advanced-r.qmd#Funktion). Um über eine R Funktion zu lernen, verwenden wir den `?` Befehl, zum Beispiel:*
+*`paste()` ist eine [R Funktion](advanced-r.qmd#Funktion)*. Um über eine R Funktion zu lernen, verwenden wir den `?` Befehl, zum Beispiel:
 
 ```{r}
 ?paste()
@@ -49,7 +49,7 @@ Variablen sind Container zum Speichern von Datenwerten.
 
 Um einer Variablen einen Wert zuzuweisen, benutzen wir `<-`
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r}
 name <- "DigiKomp"
 group <- "WS_02"
@@ -58,7 +58,7 @@ group <- "WS_02"
 
 Um eine Variable auszugeben (oder zu drucken), schreibt man den Namen der Variablen
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 name
 age
@@ -67,7 +67,7 @@ age
 
 oder verwendet die Funktion `print()`
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 print(name)
 print(age)
@@ -75,7 +75,6 @@ print(age)
 :::
 
 ::: {.callout-tip collapse="true"}
-
 Manchmal müssen wir print() unbedingt verwenden, zum Beispiel, wenn der Ausgabe-Befehl innerhalb von geschweiften Klammern `{}` liegt
 
 ```{r}
@@ -102,7 +101,7 @@ Warum hat `i` einen Wert von 10?
 
 **ACHTUNG: Variablennamen sind Groß- und Kleinschreibung beachtend, d. h. `myVar` ist unterschiedlich von `MyVar`**
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r}
 myVar <- "DigiKomp" # <1>
 my_var <- "DigiKomp"
@@ -116,11 +115,10 @@ paste(myVar, my_var, myvar, myvar2, sep = ",") # <2>
 :::
 
 ::: {.callout-important title="Fragen"}
-1. Was bedeutet `sep = ","` in `paste(myVar, my_var, myvar, myvar2, sep = ",")`
+1.  Was bedeutet `sep = ","` in `paste(myVar, my_var, myvar, myvar2, sep = ",")`
 :::
 
-::: {.callout-caution icon=false title="Beispiele für ungültig Variablennamen"}
-
+::: {.callout-caution icon="false" title="Beispiele für ungültig Variablennamen"}
 ```{r, error=TRUE}
 2myvar <- "start with digit"
 _myVar <- "start with underscore"

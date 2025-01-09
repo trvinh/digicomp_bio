@@ -6,7 +6,7 @@ In R sind Bedingungen logische Ausdrücke, die verwendet werden, um bestimmte Ak
 
 Bedingungen werden mit dem `if`-Befehl in R verwendet, gefolgt von möglichen weiteren Ausdrücken wie `else`, `else if`, `ifelse` usw.
 
-```
+```         
 if (eine Bedingung wahr ist) {
     dann tun etwas
 } else {
@@ -14,7 +14,7 @@ if (eine Bedingung wahr ist) {
 }
 ```
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 a <- 'digikomp'
 if (grepl("digi", a)) {

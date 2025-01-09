@@ -10,8 +10,9 @@ Eine for-Schleife wird verwendet, um über eine Sequenz (Vektor/Liste) zu iterie
 
 Hier sind einige Beispiele:
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 Für jedes Element aus dem Vektor, multipliziere es mit 3
+
 ```{r, error=TRUE}
 vec <- c(1:5)
 print(vec)
@@ -21,8 +22,9 @@ for (element in vec) {
 ```
 :::
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 Gib nur ungerade Zahlen von einem Vektor zurück
+
 ```{r, error=TRUE}
 vec <- c(1:5)
 for (i in vec) {
@@ -33,8 +35,9 @@ for (i in vec) {
 ```
 :::
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 Gib nur ungerade Zahlen von einem Vektor zurück. Stoppe die Schleife, wenn die Zahl größer als 3
+
 ```{r, error=TRUE}
 vec <- c(1:5)
 for (i in vec) {
@@ -48,8 +51,9 @@ for (i in vec) {
 ```
 :::
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 Gib nur ungerade Zahlen von einem Vektor zurück, außer der Zahl 3
+
 ```{r, error=TRUE}
 vec <- c(1:5)
 for (i in vec) {
@@ -67,7 +71,7 @@ for (i in vec) {
 
 Eine while-Schleife läuft, solange ihre Bedingung noch TRUE ist.
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 i <- 1
 while (i < 5) {

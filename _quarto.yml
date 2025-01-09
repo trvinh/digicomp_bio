@@ -30,7 +30,7 @@ website:
             href: advanced-r-loop.qmd
           - text: "Funktionen"
             href: advanced-r-functions.qmd
-      - section: "Datenmanipulation"
+      - text: "Datenmanipulation"
         href: "data_manipulation.qmd"
       - text: "More"
         href: about.qmd

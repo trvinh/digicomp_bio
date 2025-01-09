@@ -6,7 +6,7 @@ Ein R-Paket ist eine Sammlung von Funktionen, Datensätzen und Dokumentationen, 
 
 # Paket installieren
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 # Einzelnes Paket installieren 
 install.packages("ggplot2")
@@ -20,7 +20,7 @@ install.packages(pakage_list)
 
 Um die Funktionen eines Pakets in R nutzen zu können, muss das Paket zunächst geladen werden, nachdem es installiert wurde.
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 ```{r, error=TRUE}
 # Einzelnes Paket laden
 library(ggplot2)

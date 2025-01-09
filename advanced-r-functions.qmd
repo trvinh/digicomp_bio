@@ -6,8 +6,9 @@ Eine Funktion ist ein Code-Block, der nur ausgeführt wird, wenn er aufgerufen w
 
 Um eine Funktion zu erstellen, verwenden wir das Schlusselwort `function()`.
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 Eine Funktion, die die Summe von 2 Zahlen berechnet
+
 ```{r, error=TRUE}
 sum_two_var <- function (num1, num2) {
     sum_output = num1 + num2
@@ -22,6 +23,7 @@ sum_two_var(a, b)
 
 ::: {.callout-tip collapse="true"}
 Kurzere Version von oberer Funktion
+
 ```{r, error=TRUE}
 sum_two_var_2 <- function (num1, num2) {
     return(num1 + num2)
@@ -30,8 +32,9 @@ sum_two_var_2(a, b)
 ```
 :::
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 Eine Funktion, die den Mittelwert einer Liste von Zahlen berechnet
+
 ```{r, error=TRUE}
 calc_mean <- function (my_list) {
     # zuerst müssen wir die Summe berechnen
