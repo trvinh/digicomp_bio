@@ -2,9 +2,13 @@
 title: "Datenmanipulation"
 ---
 
+# dplyr
+
 Das **dplyr**-Paket ist ein leistungsstarkes und intuitives Werkzeug zur Manipulation von Daten in R. Es bietet eine Sammlung von Funktionen, die speziell für die Arbeit mit Datensätzen entwickelt wurden. Es ist Teil des [tidyverse](https://www.tidyverse.org).
 
-Für dieses Tutorial benutzen wir das Datensatz **mtcars**. 'mtcars' ist ein built-in Datensatz in R und bezieht sich auf Motor Trend Car Road Tests. Rufe den Befehlt `?mtcars` für weiteren Info.
+# Vorbereitung
+
+Für dieses Tutorial benutzen wir den Datensatz **mtcars**. 'mtcars' ist ein built-in Datensatz in R und bezieht sich auf Motor Trend Car Road Tests. Rufe den Befehlt `?mtcars` für weiteren Info.
 
 ```{r}
 ?mtcars
@@ -12,9 +16,10 @@ Für dieses Tutorial benutzen wir das Datensatz **mtcars**. 'mtcars' ist ein bui
 
 Zuerst speichern wir die erste 20 Einträge des Datensatzes 'mtcars' in einer Variable
 
-::: {.callout-caution icon=false title="Daten sammeln"}
+::: {.callout-caution icon="false" title="Daten sammeln"}
 ```{r, error=TRUE}
 df <- head(mtcars, n=20)
+df <- mtcars
 head(df)
 str(df)
 ```
@@ -22,58 +27,64 @@ str(df)
 
 Und laden wir das Library **dplyr** ein
 
-::: {.callout-caution icon=false title="Paket laden"}
+::: {.callout-caution icon="false" title="Paket laden"}
 ```{r, error=TRUE}
 library(dplyr)
 ```
 :::
 
+# Beispiele für Datenmanipulation
+
 Hier sind einige Beispiele, die wir mit unserem Dataframe durchführen können
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 Zähle, wie viele Autos die gleiche Anzahl der Zylinder haben
+
 ```{r, error=TRUE}
 df %>% count(cyl)
 ```
 :::
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 Zähle, wie viele Autos die gleiche Anzahl der Zylinder UND die gleiche Pferdestärke (PS) haben
+
 ```{r, error=TRUE}
 df %>% count(cyl, hp)
 ```
 :::
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 Wähle Autos mit 6 Zylinder aus und füge eine Spalte für die Häufigkeit der PS hinzu
+
 ```{r, error=TRUE}
 df %>% filter(cyl == 6) %>% add_count(hp)
 ```
 :::
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 Welches Auto hat die meinsten Zylinder und die höchste PS-Zahl?
+
 ```{r, error=TRUE}
 df %>% filter(cyl == max(cyl) & hp == max(hp))
 ```
 :::
 
-::: {.callout-caution icon=false title="Beispiele"}
-Erzeuge eine Spalte für den Benzil-Verbrauch pro PS (mpg/hp)
-Runde die Werte auf 2 Kommastellen
-Und sortiere die Tabelle nach der neuen Spalte
+::: {.callout-caution icon="false" title="Beispiele"}
+Erzeuge eine Spalte für den Benzil-Verbrauch pro PS (mpg/hp) Runde die Werte auf 2 Kommastellen Und sortiere die Tabelle nach der neuen Spalte
+
 ```{r, error=TRUE}
 df %>% mutate(mpg_per_hp = round(mpg/hp, 2)) %>% arrange(mpg_per_hp)
 ```
 :::
 
-::: {.callout-caution icon=false title="Beispiele"}
+::: {.callout-caution icon="false" title="Beispiele"}
 Berechne den Durchschnitt der PS für jede Anzahl von Zylindern
+
 ```{r, error=TRUE}
 df %>% group_by(cyl) %>% summarize(avg_hp = mean(hp))
 ```
 :::
 
-::: {.callout-tip}
+::: callout-tip
 [dplyr Cheat sheets](https://github.com/rstudio/cheatsheets/blob/main/data-transformation.pdf) ;)
 :::

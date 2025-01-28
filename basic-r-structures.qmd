@@ -357,6 +357,49 @@ length(df) # <4>
 4.  Ähnlich wie ncol(df)
 :::
 
+## Long und wide Format {#sec-long-wide-format}
+
+Ein Dataframe kann im langen (long) oder breiten (wide) Format vorliegen. 
+
+Ein **langes Format** hat Werte, die sich in der **ersten Spalte wiederholen**. Zum Beispiel:
+
+```{r}
+long_df <- data.frame(
+    student = c(rep("A", 2), rep("B", 2), rep("C", 2)),
+    subject = rep(c("math","bio"), 3) ,
+    score = c(1.0, 3.0, 2.3, 2.7, 4.0, 1.0)
+)
+long_df
+```
+
+Ein **breites Format** hingegen hat Werte, die sich in der **ersten Spalte *nicht* wiederholen**. Zum Beispiel:
+
+```{r}
+wide_df <- data.frame(
+    student = c("A", "B", "C"),
+    math = c(1.0, 2.3, 4.0),
+    bio = c(3.0, 2.7, 1.0)
+)
+wide_df
+```
+
+Es gibt *verschiedene* Methoden, um zwischen dem breiten und dem langen Format zu konvertieren. Hier sind einige Beispiele mithilfe des [data.table](https://cran.r-project.org/web/packages/data.table/vignettes/datatable-intro.html) Pakets (für eine Einführung in R Paket siehe bitte [hier](basic-r-packages.qmd)).
+
+::: {.callout-caution icon="false" title="Von breitem zu langem Format"}
+```{r, error=TRUE}
+library(data.table)
+melt(setDT(wide_df), id.vars = c("student"), variable.name = "subject", value.name = "score")
+```
+:::
+
+::: {.callout-caution icon="false" title="Von langem zu breitem Format"}
+
+```{r, error=TRUE}
+library(data.table)
+dcast(setDT(long_df), student ~ subject, value.var = "score")
+```
+:::
+
 # Matrizen
 
 Matrix ist eine 2-dimensionale Datensammlung mit Spalten und Zeilen. Im Gegensatz zu Dataframes können Matrizen nur einen einzigen Datentyp enthalten.

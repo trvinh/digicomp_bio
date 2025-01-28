@@ -1,0 +1,295 @@
+---
+title: "Datenvisualisierung"
+---
+
+Ein Diagramm ist eine visuelle Darstellung von Daten, die dazu dient, Informationen verständlicher und leichter zugänglich zu machen. Diagramme helfen dabei, Muster, Trends, Zusammenhänge und Verteilungen innerhalb von Datensätzen zu erkennen. Sie sind ein wichtiges Werkzeug in der Datenanalyse und -visualisierung.
+
+# ggplot2
+
+**ggplot2** ist ein beliebstes R-Paket, das speziell für die Erstellung von ansprechenden, flexiblen und professionellen Grafiken entwickelt wurde. Ähnlich wie [dplyr](https://dplyr.tidyverse.org) ist ggplot2 Teil des [tidyverse](https://www.tidyverse.org).
+
+Um das ggplot2 Paket zu laden, verwenden wir die Funktion `library(ggplot2)`
+
+```{r}
+library(ggplot2)
+```
+
+# Das richtiges Diagramm wählen
+
+Es gibt verschiedene Arten von Diagrammen, je nach unserem Zweck (z. B. zwei Datensätze vergleichen, die Verteilung von Daten zeigen, die Beziehung zwischen zwei Datensätzen demonstrieren, etc.) sowie der Struktur der Daten (eine oder mehrere Variablen, kontinuierliche oder diskrete Daten, statisch oder sich mit der Zeit ändernd, usw.). Es ist daher sehr wichtig, das richtige Diagramm zu wählen. Diese Abbildung hilft uns dabei, die richtige Entscheidung zu treffen.
+
+```{=html}
+<embed src="https://extremepresentation.typepad.com/files/chart-chooser-2020.pdf" width="950px" height="750px"/>
+```
+
+# Komponenten eines Diagramms
+
+Ein Diagramm besteht typischerweise aus mehreren Komponenten, die zusammenarbeiten, um die Informationen der Daten klar zu vermitteln. Diese Komponenten sind:
+
+1. Achsen
+
+- X-Achse (horizontale Achse): stellt normalerweise die unabhängige Variable dar
+- Y-Achse (vertikale Achse): stellt normalerweise die unabhängige Variable dar
+
+  Die beide Achsen müssen beschriften werden, um klarzustellen, welche Variablen oder Einheiten auf den Achsen dargestellt werden.
+
+2. Skala
+
+  Jede Achse hat eine Skala, die die Werte der Variablen zeigt. Sie hilft dabei, den Umfang und die Verteilung der Daten zu verstehen.
+
+3. Daten
+
+  Daten können als Punkte (z.B. in einem Streudiagramm) oder Linien (z.B. in einem Liniendiagramm) dargestellen werden.
+
+4. Legende
+
+  Die Legende beschreibt, welche Farben, Symbole oder Linien für verschiedene Datenkategorien oder Gruppen stehen.
+
+5. Titel
+
+  Last but not least, der Titel beschreibt das Thema des Diagramms und gibt einen Überblick über die dargestellten Daten.
+
+# Vorlage
+
+Hier ist eine Vorlage für ein ggplot2-Diagramm:
+
+::: {.callout-caution icon="false" title="Vorlage"}
+```
+ggplot(data = <Data>) +
+  <Geom_Function>(mapping = aes(<Mappings>),
+                    stat = <Stat>,
+                    position = <Position>) +
+  <Coordinate_Function> +
+  <Facet_Function> +
+  <Scale_Function> +
+  <Theme_Function>
+```
+:::
+
+- **Data (erforderlich)**: Das Dataframe, das für die Visualisierung verwendet wird
+- **geom (erforderlich)**: `geom`_Funktion wird verwendet, um Datenpunkte darzustellen. Mithilfe der ästhentischen Eigenschaften (`aes`) können Variablen visuell repräsentiert werden
+- **aes Mappings**: Ästhetische Werte, um z.B. die X- und Y-Achse (**erforderlich**), Farbe, Füllung, Größe und Form (*optional*) zuzuweisen
+- *Stat (optional)*: Alternative Möglichkeit, eine Ebene zu erstellen, z.B. Zählungen (`stat = "count"`), Bin (`stat = "bin"`), Dichte (`stat = "density"`) usw.
+- *Position (optional)*: Zum Anpassen der Anordnung von Plot-Elementen, z.B. nebeneinander (`position = "dodge"`), übereinander gestapelt (`position = "stack"`), proportional gestapelt (`position = "fill"`), leicht versetzt, um Überlagerungen zu vermeiden (`position = "jitter"`)
+- *Coordinate (optional)*: Zum Modifizieren des Koordinatensystems, z.B. Achsengrenzen setzen (`coord_cartesian(xlim = c(0,5))`), Transformation von Achsen (`coord_trans(y = "sqrt")`), die X-Achse und die Y-Achse vertauschen (`coord_flip()`)
+- *Facet (optional)*: Ein Diagramm in mehrere Unterdiagramme aufteilen, z.B. nach einer Kategorie
+- *Scale (optional)*: Datenwerte auf visuelle Eigenschaften abbilden, z.B. Namen oder Farben ändern
+- *Theme (optional)*: Das Aussehen des Diagramms anpassen, z.B. weißer Hintergrund mit Gitterlinien (theme_bw()), ohne Gitterlinien (theme_classic()), nur schwarze Linien (theme_linedraw()), minimalistischer Stil (theme_minimal()), leerer Hintergrund (theme_void())
+
+Ein einfaches Diagramm muss mindesten diese Elemente enthalten:
+
+::: {.callout-caution icon="false" title="Beispiel"}
+```{r}
+ggplot(data = mpg, aes(x = class)) + # <1>
+  geom_bar() # <2>
+```
+1. hier wurde der Datensatz **mpg** verwendet, und die Variable `class` (Autotyp) wurde der X-Achse zugeordnet
+2. ein Balkendiagramm wurde durch `geom_bar()` erzeugt. Es zählt die Häufigkeit von `class` (Autotyp)
+:::
+
+# Beispiele für Datenvisualisierung
+
+## Vorbereitung
+
+Wir laden das **ggplot2** Paket für die Visualisierung und das **dplyr** Paket für die Datenmanipulierung (falls nötig)
+
+::: {.callout-caution icon="false" title="Paket laden"}
+```{r, error=TRUE}
+library(ggplot2)
+library(dplyr)
+```
+:::
+
+Jetzt generieren wir einen Datensatz für die Beispiele. 
+
+::: {.callout-caution icon="false" title="Biologische Daten"}
+```{r}
+set.seed(123)  # Zufallsgenerator für reproduzierbare Ergebnisse
+
+bio_data <- data.frame(
+  Species = rep(c("Species_A", "Species_B", "Species_C"), each = 10),
+  Treatment = rep(c("Control", "Treatment_1", "Treatment_2"), times = 10),
+  Time = rep(seq(1, 10), 3),
+  Growth = c(
+    rnorm(10, mean = 5, sd = 1),   # Wachstum für Species_A
+    rnorm(10, mean = 6, sd = 1.2), # Wachstum für Species_B
+    rnorm(10, mean = 7, sd = 0.8)  # Wachstum für Species_C
+  ),
+  Biomass = c(
+    rnorm(10, mean = 15, sd = 3),   # Biomasse für Species_A
+    rnorm(10, mean = 18, sd = 2.5), # Biomasse für Species_B
+    rnorm(10, mean = 20, sd = 2)    # Biomasse für Species_C
+  )
+)
+
+# Zeige die ersten Zeilen des DataFrames
+head(bio_data)
+```
+:::
+
+::: {.callout-tip collapse="false"}
+**Hinsweis**: ggplot2 funktioniert am besten mit Daten im **[langen Format](basic-r-structures.qmd#sec-long-wide-format)**.
+:::
+
+## Balkendiagramm
+
+Ein Balkendiagramm (auf Englisch *bar plot*) stellt **kategorische Daten** mit rechteckigen Balken dar, deren Länge proportional zu den Werten ist, die sie darstellen. Die Balken können entweder horizontal oder vertikal ausgerichtet sein. Es wird verwendet, um die Häufigkeiten darzustellen (z.B. wie oft eine bestimmte Kategorie in einem Datensatz vorkommt), oder die Kategorien miteinander zu vergleichen (z.B. die Anzahl der Patienten in verschiedenen Altersgruppen). 
+
+::: {.callout-caution icon="false" title="Vertikales Balkendiagramm"}
+
+Vergleicht die durchschnittliche Biomasse nach Art (Species)
+
+```{r, error=TRUE}
+
+# Mittelwert der Biomasse für jede Art berechnen
+avg_biomass <- bio_data %>% group_by(Species) %>% summarize(Biomass = mean(Biomass))
+
+# Balkendiagramm erstellen
+ggplot(avg_biomass, aes(x = Species, y = Biomass)) +
+  geom_bar(stat = "identity") # <1>
+```
+1. `stat = "identity"` wird verwendet, um die Höhe des Balkens durch die vorgegebene Werte (`Biomass`) festzulegen, anstatt die Anzahl der Vorkommen der Spezies zu zählen
+:::
+
+::: {.callout-caution icon="false" title="Horizontales Balkendiagramm"}
+Das gleiche Diagramm, nur horizontal
+
+```{r, error=TRUE}
+ggplot(avg_biomass, aes(x = Species, y = Biomass)) +
+  geom_bar(stat = "identity") +
+  coord_flip()
+```
+:::
+
+## Liniendiagramm
+
+Ein Liniendiagramm (auf Englisch *line plot*) ist eine Art von Diagramm, das verwendet wird, um die 
+Trends, Muster oder zeitlichen Verlauf von **kontinuierlichen Daten** darzustellen, z.B. die Veränderungen der Temperaturen im Jahr.
+
+::: {.callout-caution icon="false" title="Liniendiagramm"}
+Zeigt das Wachstum der Species A unter Kontrollbedingungen über die Zeit
+
+```{r, error=TRUE}
+ggplot(bio_data %>% filter(Species == "Species_A", Treatment == "Control"), aes(x = Time, y = Growth)) +
+  geom_line()
+```
+:::
+
+::: {.callout-caution icon="false" title="Liniendiagramm mit mehreren Objekten"}
+Zeigt das Wachstum aller Arten unter *Treatment_2*-Bedingungen über die Zeit
+
+```{r, error=TRUE}
+ggplot(bio_data %>% filter(Treatment == "Treatment_2"), aes(x = Time, y = Growth, group = Species)) +
+  geom_line()
+```
+:::
+
+::: {.callout-tip collapse="true"}
+Wir können jeder Spezies eine Farbe zuweisen, um das Diagramm klarer zu gestalten
+
+```{r, error=TRUE}
+ggplot(bio_data %>% filter(Treatment == "Treatment_2"), aes(x = Time, y = Growth, group = Species)) +
+  geom_line(aes(color = Species))
+```
+
+oder nur
+
+```{r, error=TRUE}
+ggplot(bio_data %>% filter(Treatment == "Treatment_2"), aes(x = Time, y = Growth, color = Species)) +
+  geom_line()
+```
+:::
+
+## Streudiagramm
+
+Ein Streudiagramm (auf Englisch *scatter plot*) ist eine grafische Darstellung von zwei Variablen, bei der die Datenpunkte als einzelne Punkte auf einem zweidimensionalen Koordinatensystem abgebildet werden. Es wird verwendet, um die **Beziehung oder Korrelation** zwischen zwei Variablen zu visualisieren.
+
+::: {.callout-caution icon="false" title="Streudiagramm"}
+Zeigt die Beziehung zwischen Biomasse und Wachstum, getrennt nach Behandlungen
+
+```{r, error=TRUE}
+ggplot(bio_data, aes(x = Growth, y = Biomass, color = Treatment)) +
+    geom_point()
+```
+:::
+
+::: {.callout-caution icon="false" title="Facettierte Streudiagramm"}
+Untersucht die Beziehung zwischen Biomasse und Wachstum, facettiert nach Art
+
+```{r}
+ggplot(bio_data, aes(x = Growth, y = Biomass, color = Treatment)) +
+  geom_point() +
+  facet_wrap(~ Species)
+```
+:::
+
+## Boxplot
+
+Ein Boxplot (oder Kastendiagramm) ist eine grafische Darstellung, die die Verteilung von Daten zusammenfasst, indem sie die **Minimum-**, **1. Quartil (Q1)**, **Median**, **3. Quartil (Q3)** und **Maximum** zeigt. Es wird häufig verwendet, um die Verteilung, die Streuung und mögliche Ausreißer von Daten zu visualisieren.
+
+::: {.callout-caution icon="false" title="Boxplot"}
+Vergleicht die Verteilung des Wachstums unter den verschiedenen Behandlungen
+
+```{r, error=TRUE}
+ggplot(bio_data, aes(x = Treatment, y = Growth)) +
+    geom_boxplot()
+```
+:::
+
+::: {.callout-tip collapse="true"}
+Wir können jeder Behandlung eine Farbe zuweisen
+
+```{r, error=TRUE}
+ggplot(bio_data, aes(x = Treatment, y = Growth, fill = Treatment)) +
+    geom_boxplot()
+```
+:::
+
+## Diagramm mithilfe der `theme` Funktion formatieren
+
+Mithilfe der `theme` Funktion kann man das Design eines Diagramms zu ändern, wie z.B. den Hintergrund, die Farben, die Schrifarten, die Achsentitel, usw.
+
+::: {.callout-caution icon="false" title="Boxplot modifizieren"}
+Vergleicht die Verteilung des Wachstums unter den verschiedenen Behandlungen
+
+```{r}
+ggplot(bio_data, aes(x = Treatment, y = Growth, fill = Treatment)) +
+  geom_boxplot() +
+  labs(title = "Wachstumsverteilung nach Behandlung", # <1>
+       x = "Behandlung (Treatment)", # <2>
+       y = "Wachstum") + # <3>
+  theme_minimal() + # <4>
+  theme(
+    plot.title = element_text(size = 16, face = "bold", color = "darkblue"), # <5>
+    axis.text = element_text(size = 12, color = "darkred"), # <6>
+    axis.title.x = element_blank(), # <7>
+    legend.position = "top"  # <8>
+  )
+```
+1. Mit der `labs` Funktion kann man den Titel des Plots festlegen, und/oder
+2. den Titel der X-Achse, und/oder
+3. den Titel der Y-Achse
+4. Einen minimalistischer Stil mit `theme_minimal()` auswählen
+5. Die Schriftgröße (16 pt), -farbe (dunkelblau) und -stil (fett) des Titels des Plots anpassen
+6. Die Schriftgröße (12 pt), -farbe (dunkelrot) der Achsetexte anpassen
+7. Den Titel der X-Achse entfernen
+8. Position der Legende (top) anpassen
+:::
+
+## Diagramm speichern
+
+Das Diagramm im aktuellen Ordner speichern:
+
+::: {.callout-caution icon="false" title="Diagramm speichern"}
+```
+ggsave("plot.png", plot =  last_plot(), width = 5, height = 5) 
+```
+Hinweis: `last_plot()` kann durch ein beliebiges ggplot2-Objekt ersetzt werden
+:::
+
+# Quelle
+
+- [r-graph-gallery](https://r-graph-gallery.com/)
+- [Top 50 ggplot2 visualizations](https://r-statistics.co/Top50-Ggplot2-Visualizations-MasterList-R-Code.html)
+- [ggplot2 cheat sheet](https://rstudio.github.io/cheatsheets/html/data-visualization.html)
+- [ggplot2 complete themes](https://ggplot2.tidyverse.org/reference/ggtheme.html)

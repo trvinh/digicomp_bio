@@ -223,6 +223,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./data_visualization.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Datenvisualisierung</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./about.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">More</span></a>
   </div>
@@ -232,8 +238,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#dplyr" id="toc-dplyr" class="nav-link active" data-scroll-target="#dplyr">dplyr</a></li>
+  <li><a href="#vorbereitung" id="toc-vorbereitung" class="nav-link" data-scroll-target="#vorbereitung">Vorbereitung</a></li>
+  <li><a href="#beispiele-für-datenmanipulation" id="toc-beispiele-für-datenmanipulation" class="nav-link" data-scroll-target="#beispiele-für-datenmanipulation">Beispiele für Datenmanipulation</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -257,8 +271,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<section id="dplyr" class="level1">
+<h1>dplyr</h1>
 <p>Das <strong>dplyr</strong>-Paket ist ein leistungsstarkes und intuitives Werkzeug zur Manipulation von Daten in R. Es bietet eine Sammlung von Funktionen, die speziell für die Arbeit mit Datensätzen entwickelt wurden. Es ist Teil des <a href="https://www.tidyverse.org">tidyverse</a>.</p>
-<p>Für dieses Tutorial benutzen wir das Datensatz <strong>mtcars</strong>. ‘mtcars’ ist ein built-in Datensatz in R und bezieht sich auf Motor Trend Car Road Tests. Rufe den Befehlt <code>?mtcars</code> für weiteren Info.</p>
+</section>
+<section id="vorbereitung" class="level1">
+<h1>Vorbereitung</h1>
+<p>Für dieses Tutorial benutzen wir den Datensatz <strong>mtcars</strong>. ‘mtcars’ ist ein built-in Datensatz in R und bezieht sich auf Motor Trend Car Road Tests. Rufe den Befehlt <code>?mtcars</code> für weiteren Info.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>?mtcars</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -275,7 +294,8 @@ Daten sammeln
 <div class="callout-body-container callout-body">
 <div class="cell">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">head</span>(mtcars, <span class="at">n=</span><span class="dv">20</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> mtcars</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                   mpg cyl disp  hp drat    wt  qsec vs am gear carb
 Mazda RX4         21.0   6  160 110 3.90 2.620 16.46  0  1    4    4
@@ -287,7 +307,7 @@ Valiant           18.1   6  225 105 2.76 3.460 20.22  1  0    3    1</code></pre
 </div>
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(df)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>'data.frame':   20 obs. of  11 variables:
+<pre><code>'data.frame':   32 obs. of  11 variables:
  $ mpg : num  21 21 22.8 21.4 18.7 18.1 14.3 24.4 22.8 19.2 ...
  $ cyl : num  6 6 4 6 8 6 8 4 4 6 ...
  $ disp: num  160 160 108 258 360 ...
@@ -333,6 +353,9 @@ Attaching package: 'dplyr'</code></pre>
 </div>
 </div>
 </div>
+</section>
+<section id="beispiele-für-datenmanipulation" class="level1">
+<h1>Beispiele für Datenmanipulation</h1>
 <p>Hier sind einige Beispiele, die wir mit unserem Dataframe durchführen können</p>
 <div class="callout callout-style-default callout-caution no-icon callout-titled" title="Beispiele">
 <div class="callout-header d-flex align-content-center">
@@ -348,10 +371,10 @@ Beispiele
 <div class="cell">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">%&gt;%</span> <span class="fu">count</span>(cyl)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  cyl n
-1   4 6
-2   6 6
-3   8 8</code></pre>
+<pre><code>  cyl  n
+1   4 11
+2   6  7
+3   8 14</code></pre>
 </div>
 </div>
 </div>
@@ -374,18 +397,26 @@ Beispiele
 1    4  52 1
 2    4  62 1
 3    4  65 1
-4    4  66 1
-5    4  93 1
-6    4  95 1
-7    6 105 1
-8    6 110 3
-9    6 123 2
-10   8 175 1
-11   8 180 3
-12   8 205 1
-13   8 215 1
-14   8 230 1
-15   8 245 1</code></pre>
+4    4  66 2
+5    4  91 1
+6    4  93 1
+7    4  95 1
+8    4  97 1
+9    4 109 1
+10   4 113 1
+11   6 105 1
+12   6 110 3
+13   6 123 2
+14   6 175 1
+15   8 150 2
+16   8 175 2
+17   8 180 3
+18   8 205 1
+19   8 215 1
+20   8 230 1
+21   8 245 2
+22   8 264 1
+23   8 335 1</code></pre>
 </div>
 </div>
 </div>
@@ -410,7 +441,8 @@ Beispiele
 3 21.4   6 258.0 110 3.08 3.215 19.44  1  0    3    1 3
 4 18.1   6 225.0 105 2.76 3.460 20.22  1  0    3    1 1
 5 19.2   6 167.6 123 3.92 3.440 18.30  1  0    4    4 2
-6 17.8   6 167.6 123 3.92 3.440 18.90  1  0    4    4 2</code></pre>
+6 17.8   6 167.6 123 3.92 3.440 18.90  1  0    4    4 2
+7 19.7   6 145.0 175 3.62 2.770 15.50  0  1    5    6 1</code></pre>
 </div>
 </div>
 </div>
@@ -429,8 +461,8 @@ Beispiele
 <div class="cell">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">%&gt;%</span> <span class="fu">filter</span>(cyl <span class="sc">==</span> <span class="fu">max</span>(cyl) <span class="sc">&amp;</span> hp <span class="sc">==</span> <span class="fu">max</span>(hp))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>            mpg cyl disp  hp drat   wt  qsec vs am gear carb
-Duster 360 14.3   8  360 245 3.21 3.57 15.84  0  0    3    4</code></pre>
+<pre><code>              mpg cyl disp  hp drat   wt qsec vs am gear carb
+Maserati Bora  15   8  301 335 3.54 3.57 14.6  0  1    5    8</code></pre>
 </div>
 </div>
 </div>
@@ -450,44 +482,68 @@ Beispiele
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">%&gt;%</span> <span class="fu">mutate</span>(<span class="at">mpg_per_hp =</span> <span class="fu">round</span>(mpg<span class="sc">/</span>hp, <span class="dv">2</span>)) <span class="sc">%&gt;%</span> <span class="fu">arrange</span>(mpg_per_hp)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>                     mpg cyl  disp  hp drat    wt  qsec vs am gear carb
+Maserati Bora       15.0   8 301.0 335 3.54 3.570 14.60  0  1    5    8
 Cadillac Fleetwood  10.4   8 472.0 205 2.93 5.250 17.98  0  0    3    4
 Lincoln Continental 10.4   8 460.0 215 3.00 5.424 17.82  0  0    3    4
+Camaro Z28          13.3   8 350.0 245 3.73 3.840 15.41  0  0    3    4
 Duster 360          14.3   8 360.0 245 3.21 3.570 15.84  0  0    3    4
 Chrysler Imperial   14.7   8 440.0 230 3.23 5.345 17.42  0  0    3    4
+Ford Pantera L      15.8   8 351.0 264 4.22 3.170 14.50  0  1    5    4
 Merc 450SLC         15.2   8 275.8 180 3.07 3.780 18.00  0  0    3    3
 Merc 450SE          16.4   8 275.8 180 3.07 4.070 17.40  0  0    3    3
 Merc 450SL          17.3   8 275.8 180 3.07 3.730 17.60  0  0    3    3
+Dodge Challenger    15.5   8 318.0 150 2.76 3.520 16.87  0  0    3    2
+AMC Javelin         15.2   8 304.0 150 3.15 3.435 17.30  0  0    3    2
 Hornet Sportabout   18.7   8 360.0 175 3.15 3.440 17.02  0  0    3    2
+Pontiac Firebird    19.2   8 400.0 175 3.08 3.845 17.05  0  0    3    2
+Ferrari Dino        19.7   6 145.0 175 3.62 2.770 15.50  0  1    5    6
 Merc 280C           17.8   6 167.6 123 3.92 3.440 18.90  1  0    4    4
 Merc 280            19.2   6 167.6 123 3.92 3.440 18.30  1  0    4    4
 Valiant             18.1   6 225.0 105 2.76 3.460 20.22  1  0    3    1
 Mazda RX4           21.0   6 160.0 110 3.90 2.620 16.46  0  1    4    4
 Mazda RX4 Wag       21.0   6 160.0 110 3.90 2.875 17.02  0  1    4    4
 Hornet 4 Drive      21.4   6 258.0 110 3.08 3.215 19.44  1  0    3    1
+Volvo 142E          21.4   4 121.0 109 4.11 2.780 18.60  1  1    4    2
+Toyota Corona       21.5   4 120.1  97 3.70 2.465 20.01  1  0    3    1
 Merc 230            22.8   4 140.8  95 3.92 3.150 22.90  1  0    4    2
 Datsun 710          22.8   4 108.0  93 3.85 2.320 18.61  1  1    4    1
+Lotus Europa        30.4   4  95.1 113 3.77 1.513 16.90  1  1    5    2
+Porsche 914-2       26.0   4 120.3  91 4.43 2.140 16.70  0  1    5    2
 Merc 240D           24.4   4 146.7  62 3.69 3.190 20.00  1  0    4    2
+Fiat X1-9           27.3   4  79.0  66 4.08 1.935 18.90  1  1    4    1
 Fiat 128            32.4   4  78.7  66 4.08 2.200 19.47  1  1    4    1
 Toyota Corolla      33.9   4  71.1  65 4.22 1.835 19.90  1  1    4    1
 Honda Civic         30.4   4  75.7  52 4.93 1.615 18.52  1  1    4    2
                     mpg_per_hp
+Maserati Bora             0.04
 Cadillac Fleetwood        0.05
 Lincoln Continental       0.05
+Camaro Z28                0.05
 Duster 360                0.06
 Chrysler Imperial         0.06
+Ford Pantera L            0.06
 Merc 450SLC               0.08
 Merc 450SE                0.09
 Merc 450SL                0.10
+Dodge Challenger          0.10
+AMC Javelin               0.10
 Hornet Sportabout         0.11
+Pontiac Firebird          0.11
+Ferrari Dino              0.11
 Merc 280C                 0.14
 Merc 280                  0.16
 Valiant                   0.17
 Mazda RX4                 0.19
 Mazda RX4 Wag             0.19
 Hornet 4 Drive            0.19
+Volvo 142E                0.20
+Toyota Corona             0.22
 Merc 230                  0.24
 Datsun 710                0.25
+Lotus Europa              0.27
+Porsche 914-2             0.29
 Merc 240D                 0.39
+Fiat X1-9                 0.41
 Fiat 128                  0.49
 Toyota Corolla            0.52
 Honda Civic               0.58</code></pre>
@@ -512,9 +568,9 @@ Beispiele
 <pre><code># A tibble: 3 × 2
     cyl avg_hp
   &lt;dbl&gt;  &lt;dbl&gt;
-1     4   72.2
-2     6  114. 
-3     8  201. </code></pre>
+1     4   82.6
+2     6  122. 
+3     8  209. </code></pre>
 </div>
 </div>
 </div>
@@ -534,6 +590,7 @@ Tip
 </div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

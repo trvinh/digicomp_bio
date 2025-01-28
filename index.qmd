@@ -24,7 +24,7 @@ für Bachelorstudiengang Biowissenschaften.
 
 # R-Grafiken – Diagramme erstellen
 
-Demnächst verfügbar! :-)
+[Datenvisualisierung](data_visualization.qmd) mit dem [ggplot2 Paket](https://r-graph-gallery.com/ggplot2-package.html)
 
 # Kontakt
 

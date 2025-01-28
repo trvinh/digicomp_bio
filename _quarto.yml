@@ -32,6 +32,8 @@ website:
             href: advanced-r-functions.qmd
       - text: "Datenmanipulation"
         href: "data_manipulation.qmd"
+      - text: "Datenvisualisierung"
+        href: "data_visualization.qmd"
       - text: "More"
         href: about.qmd
 
