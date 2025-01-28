@@ -45,7 +45,10 @@ paste('a', 2)
 
 # Variable
 
-Variablen sind Container zum Speichern von Datenwerten.
+Variablen sind **Container** zum Speichern von Datenwerten.
+
+<embed src="https://elearn.ellak.gr/pluginfile.php/4080/mod_book/chapter/1115/06.2.03var.PNG" width="400px" height="150px"/>
+(Quelle: [elearn.ellak.gr](https://elearn.ellak.gr/mod/book/tool/print/index.php?id=2718&chapterid=1115))
 
 Um einer Variablen einen Wert zuzuweisen, benutzen wir `<-`
 
