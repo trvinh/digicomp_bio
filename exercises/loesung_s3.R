@@ -22,9 +22,9 @@ library(dplyr)
 ### F1: Wie viele männliche Patienten gibt es?
 ## Lösung 1:
 # Zähle die weibl. und männl. Patienten und speichere in einem Dataframe
-count_patiens <- collected_data %>% count(Gender)
+count_patients <- collected_data %>% count(Gender)
 # Nimmt die Anzahl der männl. Patienten raus
-count_patiens %>% filter(Gender == "Male")
+count_patients %>% filter(Gender == "Male")
 ## Lösung 2: kombiniere die beiden oberen Befehl zusammen
 collected_data %>% count(Gender) %>% filter(Gender == "Male")
 
