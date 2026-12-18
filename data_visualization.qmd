@@ -18,7 +18,7 @@ library(ggplot2)
 
 Es gibt verschiedene Arten von Diagrammen, je nach unserem Zweck (z. B. zwei Datensätze vergleichen, die Verteilung von Daten zeigen, die Beziehung zwischen zwei Datensätzen demonstrieren, etc.) sowie der Struktur der Daten (eine oder mehrere Variablen, kontinuierliche oder diskrete Daten, statisch oder sich mit der Zeit ändernd, usw.). Es ist daher sehr wichtig, das richtige Diagramm zu wählen. Diese Abbildung hilft uns dabei, die richtige Entscheidung zu treffen.
 
-![Chart suggestions](chart_suggestion.png)
+![Chart suggestions](https://raw.githubusercontent.com/trvinh/digicomp_bio/gh-pages/chart_suggestion.png)
 
 # Komponenten eines Diagramms
 
